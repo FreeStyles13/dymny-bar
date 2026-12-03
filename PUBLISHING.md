@@ -15,7 +15,9 @@
 4. Публикация (делает Claude в сессии с этим репо):
    - прочитать текущую версию артефакта (`Artifact` → `read` по url);
    - если живая версия отличается от `main` (кто-то правил артефакт напрямую), сначала перенести эти правки в репо;
-   - `Artifact` → `publish` с `url` артефакта и `file_path: index.html`, **без** `capabilities` — тогда `sample`, `db`, `user`, `mcp` сохраняются;
+   - `Artifact` → `publish` с `url` артефакта и `file_path: index.html`, **без** `capabilities` — тогда `sample`, `db`, `user`, `mcp`, `downloads` сохраняются;
+   - если PR добавляет возможность — передать **полный** набор (всё, что уже есть, плюс новое), иначе старое снимется. Текущий полный набор:
+     `{"db":{},"user":{},"sample":{"images":true},"downloads":true,"mcp":{"servers":[{"server":"Claude Code Remote","tools":["fire_trigger"]},{"server":"Google Sheets","tools":["append_values","get_values"]}]}}`;
    - открыть артефакт и проверить на телефоне.
 
 ## Нельзя

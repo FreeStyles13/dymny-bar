@@ -300,6 +300,22 @@ input[type=date]{color-scheme:dark;min-height:48px}
 .gl-go{min-height:68px;font-size:21px;width:100%;margin-top:auto}
 .sw{display:flex;align-items:center;gap:12px;min-height:48px;font-size:14px;color:var(--ink);font-weight:700;margin:0}
 .sw input{width:22px;min-height:22px;height:22px;accent-color:#ff3fc8;flex:none}
+/* ---------- бэкап ---------- */
+.bk h2{margin-bottom:2px}
+.bk .bkg{display:grid;gap:10px;margin-top:12px}
+.bk .bkg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk .bkg2>*{min-height:56px;font-size:15px;font-weight:800;line-height:1.2;padding:4px 10px;text-align:center}
+.bk .btn-hot{margin-top:0}
+.bk .bkst{display:grid;gap:4px;margin:12px 0 0;padding:10px 12px;border-radius:14px;border:1px dashed var(--line);font-size:13px;color:var(--mute)}
+.bk .bkst b{color:#fff;font-weight:800}
+.bk .bkst .warn{color:#ffb000;font-weight:800}
+.bk a.bklink{display:inline-flex;align-items:center;min-height:44px;color:#ffb000;font-weight:800;text-decoration:none}
+.bk .sw{margin-top:4px}
+.bkbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
+.bkt{list-style:none;margin:10px 0 0;padding:0}
+.bkt li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.bkt li b{color:#fff}
+.bkwarn{color:#ffd27a;font-size:14px;margin:12px 0 0}
 </style>
 </head>
 <body class="has-cta">
@@ -337,6 +353,18 @@ input[type=date]{color-scheme:dark;min-height:48px}
   <div class="card" id="list"></div>
   <p class="hint">Тапни «есть / мало / нет», чтобы отметить остаток. С «нет» в миксы не попадают. ✓ — вкус из проверенного источника, ≈ — от Claude, «примерно» — крепость по справочнику брендов. <span id="cntT"></span></p>
   <div class="card more"><h2>Справочник</h2><p class="hint" id="refInfo"></p><button id="refBtn" class="btn-line">Обновить справочник сейчас</button><button id="reAi" class="ghost">Уточнить крепость и вкусы у Claude</button></div>
+  <div class="card bk" id="bk"><h2>Бэкап</h2>
+    <p class="hint">Копия всего: полка, дневник с оценками, стата, ачивки, дуэли, избранное и настройки.</p>
+    <div class="bkg">
+      <button class="btn-hot bkbtn" id="bkFile">⬇ Скачать файл бэкапа</button>
+      <button class="btn-line bkbtn" id="bkSheet">Копия в Google Таблицу</button>
+      <div class="bkg2"><label class="btn-line" style="text-align:center">Восстановить из файла<input type="file" id="bkIn" accept=".json,application/json,text/plain" style="display:none"></label><button class="btn-line" id="bkFromSheet">Восстановить из Таблицы</button></div>
+      <label class="sw"><input type="checkbox" id="bkAuto"> Автокопия в Таблицу раз в неделю</label>
+    </div>
+    <div class="bkst" id="bkSt"></div>
+    <a class="bklink" href="https://docs.google.com/spreadsheets/d/16mgql_gwCb6eoCaHucDgn17bSvfXqCFqvn7IVVqHNq8/edit" target="_blank" rel="noopener">Открыть Таблицу бэкапов ↗</a>
+    <button class="ghost wide" id="bkUndo" hidden>↶ Вернуть как было до восстановления</button>
+  </div>
 </div></section>
 
 <section class="view" id="v-duel"><div class="wrap"><div id="duel"></div><div id="rank"></div></div></section>
@@ -376,6 +404,13 @@ input[type=date]{color-scheme:dark;min-height:48px}
   <label style="margin-top:18px">Или по фото банок</label>
   <label class="btn-line">Выбрать или снять фото<input type="file" id="photoIn" accept="image/*" style="display:none"></label>
   <div id="photoRes"></div>
+</div>
+<div class="sheet" id="bkDlg" role="dialog" aria-label="Восстановить бэкап"><div class="grab"></div>
+  <h2>Восстановить бэкап?</h2>
+  <ul class="bkt" id="bkSum"></ul>
+  <p class="bkwarn">Текущие данные заменятся этим бэкапом. Их копию я сохраню — передумаешь, жми «Вернуть как было».</p>
+  <button class="btn-hot" id="bkGo">Восстановить</button>
+  <button class="skip" data-close>Отмена</button>
 </div>
 <div class="sheet" id="rateSheet" role="dialog" aria-label="Оценка сессии"><div class="grab"></div>
   <h2 id="rateH">Как зашло, бро?</h2>
@@ -987,6 +1022,81 @@ function renderAch(){const x=achCtx(),mk=mkey(Date.now()),mn=new Date().toLocale
  h+=`<div class="card"><p class="lbl">Бейджи · ${got} из ${ACH.length}</p><div class="badges">${ACH.map(a=>{const at=(S.ach||{})[a.id],v=a.v(x);return `<div class="bdg${at?'':' off'}"><div class="ic" aria-hidden="true">${a.ic}</div><b>${esc(a.nm)}</b><small>${at?'получен '+new Date(at).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):esc(a.ds)+(a.goal>1?' · '+Math.min(v,a.goal)+'/'+a.goal:'')}</small></div>`}).join('')}</div></div>`;
  $('#d-ach').innerHTML=h}
 
+/* ---------- бэкап ---------- */
+const BK_SHEET='16mgql_gwCb6eoCaHucDgn17bSvfXqCFqvn7IVVqHNq8',BK_TAB='Бэкап',GS='Google Sheets',BK_CH=45000,BK_MAXCH=20,WEEK=7*864e5;
+let bkUserCol=null,bkPending=null;
+function bkMeta(){if(!S.bk||typeof S.bk!=='object')S.bk={auto:true};if(S.bk.auto===undefined)S.bk.auto=true;return S.bk}
+const bkDay=t=>t?new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})+', '+new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'';
+function bkPack(){const d=JSON.parse(JSON.stringify(S));delete d.bk;return {app:'dymny-bar',v:1,at:new Date().toISOString(),data:d}}
+function bkCounts(d){return {tobs:(d.tobs||[]).length,diary:(d.diary||[]).length,mixes:(d.mixes||[]).length}}
+function bkUnpack(o){if(o&&o.app==='dymny-bar'&&o.data)o=o.data;else if(o&&o.data&&Array.isArray(o.data.tobs))o=o.data;
+ if(!o||typeof o!=='object'||!Array.isArray(o.tobs))throw new Error('bad');return o}
+function renderBk(){const m=bkMeta(),now=Date.now();$('#bkAuto').checked=!!m.auto;
+ const last=Math.max(m.fileAt||0,m.sheetAt||0),old=!last||now-last>WEEK;
+ $('#bkSt').innerHTML=`<span>Файл: ${m.fileAt?'<b>'+esc(bkDay(m.fileAt))+'</b>':'ещё не скачивал'}</span><span>Таблица: ${m.sheetAt?'<b>'+esc(bkDay(m.sheetAt))+'</b>':'копий ещё нет'}</span>`+
+  (old?`<span class="warn">${last?'Последней копии больше недели':'Бэкапа ещё нет'} — сделай сейчас, бро</span>`:'')+(m.err?`<span class="warn">${esc(m.err)}</span>`:'');
+ $('#bkUndo').hidden=!m.prevAt}
+async function bkCol(){if(bkUserCol)return bkUserCol;try{const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return null;const id=await user.id();if(!id)return null;bkUserCol=db.collection('data/users/'+id);return bkUserCol}catch(e){return null}}
+function rerenderAll(){if(!S.sel)S.sel=JSON.parse(JSON.stringify(DEF.sel));if(!S.sel.hk)S.sel.hk='totem';renderSettings();renderList();renderSaved();renderDiary();
+ document.querySelectorAll('[data-min]').forEach(i=>i.value=S.tm[i.dataset.min]);TM.forEach(t=>paint(t.k));renderStage();renderRes();show(view);checkAch(true);renderBk()}
+/* скачать файл */
+$('#bkFile').onclick=async()=>{const pk=bkPack(),txt=JSON.stringify(pk,null,1),name='dymny-bar-backup-'+pk.at.slice(0,10)+'.json';
+ let ok=false,code='';try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:name,data:txt});ok=true}else code='unavailable'}catch(e){code=(e&&e.code)||'unavailable'}
+ if(code==='declined')return toast('Ок, не скачиваю');
+ if(!ok&&code!=='rate_limited'){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);ok=true}catch(e){}}
+ if(code==='rate_limited')return toast('Подожди пару секунд и нажми ещё раз');
+ if(!ok){try{await navigator.clipboard.writeText(txt);toast('Скачать тут не вышло — скопировал бэкап в буфер, вставь в заметку')}catch(e){toast('Скачать тут не вышло — открой приложение в Chrome')}return}
+ bkMeta().fileAt=Date.now();save();renderBk();toast('Бэкап скачан ✓')};
+/* Google Таблица */
+function gsPayload(r){let p=r&&r.payload!==undefined?r.payload:r;if(p&&p.content&&typeof p.content==='object'&&!p.values)p=p.content;return p||{}}
+function gsErr(e){const c=e&&e.code;return c==='needs_reauth'?'Google Таблицы отвалились — переподключи их в claude.ai → Настройки → Коннекторы':
+ c==='server_not_connected'?'Подключи Google Таблицы в claude.ai → Настройки → Коннекторы':
+ c==='not_in_manifest'||c==='approval_required'?'Нужно разрешить приложению доступ к Google Таблицам':
+ c==='blocked_by_policy'?'Google Таблицы запрещены настройками аккаунта':
+ c==='selection_required'?'Выбери, какой аккаунт Google Таблиц использовать':'Google Таблица сейчас не отвечает, попробуй позже'}
+async function bkToSheet(auto){const m=bkMeta();let mcp=null;try{mcp=await claude.use('mcp')}catch(e){}if(!mcp){if(!auto)toast('Таблица тут недоступна — скачай файл');return false}
+ const pk=bkPack(),j=JSON.stringify(pk),ch=[];for(let i=0;i<j.length;i+=BK_CH)ch.push('~'+j.slice(i,i+BK_CH)+'~');
+ if(ch.length>BK_MAXCH){if(!auto)toast('Данных слишком много для Таблицы — скачай файл');return false}
+ const c=bkCounts(pk.data);
+ try{await mcp.callTool(GS,'append_values',{spreadsheetId:BK_SHEET,range:BK_TAB+'!A1',values:[[new Date(pk.at).toLocaleString('ru-RU'),c.tobs,c.diary,c.mixes,'v1',...ch]]});
+  m.sheetAt=Date.now();delete m.err;save();renderBk();if(!auto)toast('Копия в Таблице ✓');else toast('Автокопия в Google Таблицу ✓');return true}
+ catch(e){const t=gsErr(e);if(auto){m.err='Автокопия не прошла: '+t;save();renderBk()}else toast(t);return false}}
+$('#bkSheet').onclick=async()=>{const b=$('#bkSheet');b.disabled=true;b.innerHTML='<span class="spin"></span>Копирую…';await bkToSheet(false);b.disabled=false;b.textContent='Копия в Google Таблицу'};
+$('#bkAuto').onchange=e=>{bkMeta().auto=e.target.checked;save();toast(e.target.checked?'Раз в неделю сам скопирую в Таблицу':'Автокопия выключена')};
+$('#bkFromSheet').onclick=async()=>{const b=$('#bkFromSheet');b.disabled=true;b.innerHTML='<span class="spin"></span>Ищу…';
+ try{const mcp=await claude.use('mcp');if(!mcp)throw {code:'unavailable'};
+  const idx=gsPayload(await mcp.callTool(GS,'get_values',{spreadsheetId:BK_SHEET,range:BK_TAB+'!A2:A'})).values||[];
+  if(!idx.length){toast('В Таблице пока нет копий');return}
+  const row=idx.length+1,v=(gsPayload(await mcp.callTool(GS,'get_values',{spreadsheetId:BK_SHEET,range:BK_TAB+'!A'+row+':Z'+row})).values||[])[0]||[];
+  const j=v.slice(5).map(x=>{x=String(x||'');return x.length>=2&&x[0]==='~'&&x[x.length-1]==='~'?x.slice(1,-1):x}).join('');
+  let o;try{o=JSON.parse(j)}catch(e){toast('Последняя копия в Таблице повреждена — восстанови из файла');return}
+  bkAsk(o,'Google Таблица, '+(v[0]||''))}
+ catch(e){toast(e&&e.code==='unavailable'?'Таблица тут недоступна — восстанови из файла':gsErr(e))}
+ finally{b.disabled=false;b.textContent='Восстановить из Таблицы'}};
+/* восстановление */
+$('#bkIn').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ try{bkAsk(JSON.parse(await f.text()),'файл «'+f.name+'»')}catch(err){toast('Это не бэкап Дымного бара')}};
+function bkAsk(o,from){let d;try{d=bkUnpack(o)}catch(e){toast('Это не бэкап Дымного бара');return}
+ const c=bkCounts(d),at=o&&o.at?bkDay(Date.parse(o.at)):'';bkPending=d;
+ $('#bkSum').innerHTML=[['Откуда',from],at?['Сделан',at]:null,['Банок на полке',c.tobs],['Сессий в дневнике',c.diary],['Миксов в избранном',c.mixes]].filter(Boolean).map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('');
+ openSheet('bkDlg')}
+async function bkApply(d,isUndo){const m=bkMeta(),cur=JSON.parse(JSON.stringify(S));delete cur.bk;
+ const col=await bkCol();
+ if(!isUndo){try{if(col)await col.doc('prev').set({at:Date.now(),data:cur})}catch(e){}try{localStorage.setItem('hookah-bar-prev',JSON.stringify(cur))}catch(e){}}
+ S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(d)));S.bk=Object.assign({},m,isUndo?{prevAt:0}:{prevAt:Date.now()});
+ normSel();save();rerenderAll();pushTaste()}
+$('#bkGo').onclick=async()=>{if(!bkPending)return;const d=bkPending;bkPending=null;closeSheet();await bkApply(d,false);toast('Восстановил, бро ✓')};
+$('#bkUndo').onclick=async()=>{let d=null;const col=await bkCol();
+ try{if(col)d=docData(await col.doc('prev').get());d=d&&d.data}catch(e){}
+ if(!d)try{d=JSON.parse(localStorage.getItem('hookah-bar-prev')||'null')}catch(e){}
+ if(!d||!Array.isArray(d.tobs))return toast('Старой копии не нашёл');await bkApply(d,true);toast('Вернул как было ✓')};
+/* раз в неделю — сам в Таблицу, если бро уже разрешил доступ */
+async function bkAuto(){const m=bkMeta();if(!m.auto||Date.now()-(m.sheetAt||0)<WEEK)return;
+ let st='prompt';try{const p=await claude.use('permissions');if(p)st=await p.state('mcp:'+GS).catch(()=>'unavailable')}catch(e){}
+ if(st==='granted'){await bkToSheet(true);return}
+ if(Date.now()-(m.nagAt||0)>WEEK&&((S.diary||[]).length||S.tobs.length>3)){m.nagAt=Date.now();save();toast('Бро, бэкапа давно не было','Сделать',()=>bkToSheet(false))}}
+renderBk();
+
 checkAch(true);renderRes();renderSaved();renderStage();if(S.glance)openGlance();
 
 renderDiary();
@@ -996,7 +1106,7 @@ renderDiary();
  const v=snap&&(typeof snap.data==='function'?snap.data():(snap.data!==undefined?snap.data:snap));
  if(v&&Array.isArray(v.tobs)){S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(v)));try{localStorage.setItem('hookah-bar',JSON.stringify(S))}catch(e){}
   if(!S.sel.hk)S.sel.hk='totem';renderSettings();renderList();renderSaved();renderDiary();
-  document.querySelectorAll('[data-min]').forEach(i=>i.value=S.tm[i.dataset.min]);TM.forEach(t=>paint(t.k));renderStage();renderRes();show(view);checkAch(true);if(S.glance)openGlance()}else save();await runImport();loadFlav();pushTaste()}catch(e){}})();
+  document.querySelectorAll('[data-min]').forEach(i=>i.value=S.tm[i.dataset.min]);TM.forEach(t=>paint(t.k));renderStage();renderRes();show(view);checkAch(true);renderBk();if(S.glance)openGlance()}else save();await runImport();loadFlav();pushTaste();setTimeout(bkAuto,4000)}catch(e){}})();
 }
 </script>
 </body>
