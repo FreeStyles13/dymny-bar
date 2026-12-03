@@ -182,6 +182,37 @@ nav button[aria-current=true]{color:#fff;text-shadow:0 0 8px #ff3fc8}
 .steps .d i{background:#ff9ae6}
 .tm.run .arc{filter:drop-shadow(0 0 8px #ff3fc8)}
 .embers i{background:#ffd0f0;box-shadow:0 0 6px 2px rgba(255,63,200,.6)}
+/* ---------- дневник и советы к покупке ---------- */
+nav{grid-template-columns:repeat(4,1fr)}
+.rates{display:grid;gap:10px;margin:14px 0 8px}
+.rate{min-height:66px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Russo One",sans-serif;font-weight:400;font-size:21px;background:transparent}
+.rate .e{font-size:24px;line-height:1}
+.r-top{background:linear-gradient(90deg,#ff6a00,#ff3fc8);border:0;color:#fff;box-shadow:0 0 24px rgba(255,63,200,.55)}
+.r-ok{border:1px solid #a96bff;color:#eadcff;box-shadow:0 0 12px rgba(169,107,255,.45),inset 0 0 12px rgba(169,107,255,.2)}
+.r-bad{border:1px solid #5d6f94;color:#c3cde0}
+.rb{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.rb.top{background:linear-gradient(90deg,#ff6a00,#ff3fc8);color:#fff;box-shadow:0 0 10px rgba(255,63,200,.5)}
+.rb.ok{border:1px solid #a96bff;color:#eadcff}
+.rb.bad{border:1px solid #5d6f94;color:#c3cde0}
+.dia-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dia-h h2{font-size:18px}
+.dia time{display:block;font-size:13px;color:var(--mute);margin:2px 0 0}
+.dia .row3b{display:grid;grid-template-columns:1fr 1fr 48px;gap:8px;margin-top:12px}
+.dia .row3b button{padding:0 8px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:4px 0 12px}
+.stats div{border-radius:14px;padding:8px 4px;border:1px solid var(--line)}
+.stats b{display:block;font-family:"Russo One",sans-serif;font-weight:400;font-size:26px;line-height:1.1;color:#fff}
+.stats span{font-size:12px;color:var(--mute);font-weight:700}
+.learn{margin:6px 0 0;font-size:14px}.learn b{color:#ff9ae6}
+.buy .nm{font-weight:800;font-size:16px}
+.buy .meta{font-size:13px;color:var(--mute);margin:2px 0}
+.buy .desc{margin:8px 0 4px;font-size:14px}
+.buy .why{color:#ffd27a;font-size:14px}
+.buy a.src{display:inline-flex;align-items:center;min-height:40px;color:#ffb000;font-weight:800;text-decoration:none}
+.rnum{color:#ffb000;font-weight:800}
+.buy .row2 button{padding:0 10px;font-size:15px}
+.stats span{display:block;line-height:1.3}
+.rate[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}.rate[aria-pressed=true]::after{content:"✓";margin-left:4px}
 </style>
 </head>
 <body class="has-cta">
@@ -220,6 +251,12 @@ nav button[aria-current=true]{color:#fff;text-shadow:0 0 8px #ff3fc8}
 </div></section>
 
 <section class="view" id="v-fav"><div class="wrap"><div id="saved"></div></div></section>
+
+<section class="view" id="v-diary"><div class="wrap">
+  <div class="seg" id="dseg"><button data-dt="hist" aria-pressed="true">История</button><button data-dt="buy" aria-pressed="false">Что купить</button></div>
+  <div id="d-hist"></div>
+  <div id="d-buy" hidden></div>
+</div></section>
 </main>
 
 <button id="cta">Собрать микс</button>
@@ -228,6 +265,7 @@ nav button[aria-current=true]{color:#fff;text-shadow:0 0 8px #ff3fc8}
   <button data-v="sess" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 5 4 5 9a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2.5 3 0-2.5-1-4.5 0-7z"/></svg>Сессия</button>
   <button data-v="stash" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="7" width="14" height="13" rx="3"/><path d="M5 11h14M8 4h8"/></svg>Полка</button>
   <button data-v="fav" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Избранное</button>
+  <button data-v="diary" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M10 8h5M10 12h5M10 16h3"/></svg>Дневник</button>
 </nav>
 
 <div id="dim"></div>
@@ -244,6 +282,18 @@ nav button[aria-current=true]{color:#fff;text-shadow:0 0 8px #ff3fc8}
   <label style="margin-top:18px">Или по фото банок</label>
   <label class="btn-line">Выбрать или снять фото<input type="file" id="photoIn" accept="image/*" style="display:none"></label>
   <div id="photoRes"></div>
+</div>
+<div class="sheet" id="rateSheet" role="dialog" aria-label="Оценка сессии"><div class="grab"></div>
+  <h2 id="rateH">Как зашло, бро?</h2>
+  <p class="hint" id="rateMix"></p>
+  <div class="rates">
+    <button class="rate r-top" data-rate="top"><span class="e" aria-hidden="true">🔥</span>Нииииихуёво</button>
+    <button class="rate r-ok" data-rate="ok"><span class="e" aria-hidden="true">👌</span>Пойдёт</button>
+    <button class="rate r-bad" data-rate="bad"><span class="e" aria-hidden="true">😮‍💨</span>Еле докурил</button>
+  </div>
+  <p class="hint" id="rateHint">Оценка попадёт в дневник. Любимое буду предлагать чаще, провальное — реже.</p>
+  <button class="ghost wide" data-rate="skip" id="rateSkip">Закончить без оценки</button>
+  <button class="skip" data-close id="rateBack">Ещё курим</button>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -265,7 +315,7 @@ const DEF={tobs:[
  {id:uid(),brand:'Satyr',name:'Чёрная смородина',cat:'berry',str:7,qty:'есть',src:'guess'},
  {id:uid(),brand:'North Professional',name:'Холодная черника',cat:'berry',str:8,qty:'есть',src:'guess'},
  {id:uid(),brand:'Darkside',name:'Sabotage',cat:'other',str:7,qty:'есть',src:'guess'}],
- mixes:[],tm:{coal:8,bowl:6,sess:60,flip:15},sel:{mood:'fresh',str:'hard',cnt:'3',hk:'totem',strs:['hard'],moods:['fresh']}};
+ mixes:[],diary:[],skipBuy:[],tm:{coal:8,bowl:6,sess:60,flip:15},sel:{mood:'fresh',str:'hard',cnt:'3',hk:'totem',strs:['hard'],moods:['fresh']}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const l=localStorage.getItem('hookah-bar');if(l)S=Object.assign(S,JSON.parse(l))}catch(e){}
 let dbRef=null,saveT=null;
@@ -275,20 +325,21 @@ function toast(t,act,fn){const e=$('#toast');e.textContent=t;if(act){const b=doc
  e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',act?6000:3200)}
 
 /* ---------- navigation ---------- */
-const HEAD={sess:'Сессия',stash:'Полка',fav:'Избранное'};
+const HEAD={sess:'Сессия',stash:'Полка',fav:'Избранное',diary:'Дневник'};
 function normSel(){const x=S.sel;if(!x.hk)x.hk='totem';if(!Array.isArray(x.strs))x.strs=x.str==='any'?[]:[x.str||'hard'];if(!Array.isArray(x.moods))x.moods=[x.mood||'fresh'];
  x.strs=x.strs.filter(k=>STRM.some(m=>m[0]===k));x.moods=x.moods.filter(k=>MOODS.some(m=>m[0]===k))}
 const strsTxt=()=>S.sel.strs.length?S.sel.strs.map(k=>lbl(STRS,k).toLowerCase()).join(' или '):'любая';
 const moodsTxt=()=>S.sel.moods.length?S.sel.moods.map(k=>lbl(MOODS,k).toLowerCase()).join(' + '):'любое';
 function subFor(v){if(v==='sess')return lbl(HKS,S.sel.hk)+' · '+(S.sel.strs.length?strsTxt():'любая крепость');
  if(v==='stash')return S.tobs.filter(t=>t.qty!=='нет').length+' в наличии'+(S.tobs.some(t=>t.qty==='мало')?' · '+S.tobs.filter(t=>t.qty==='мало').length+' заканчиваются':'');
+ if(v==='diary'){const n=(S.diary||[]).length;return n?n+' '+plural(n,'сессия','сессии','сессий')+' в дневнике':'Оценивай сессии — буду учиться'}
  return S.mixes.length?S.mixes.length+' '+plural(S.mixes.length,'микс','микса','миксов'):'Сохраняй удачные миксы'}
 const lbl=(list,k)=>(list.find(x=>x[0]===k)||list[0])[1];
 const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
 let view='sess';
 function show(v){view=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
- $('#ttl').textContent=HEAD[v];$('#subt').textContent=subFor(v);document.body.classList.toggle('has-cta',v==='sess');closeSheet();scrollTo(0,0)}
+ $('#ttl').textContent=HEAD[v];$('#subt').textContent=subFor(v);if(v==='diary')renderDiary();document.body.classList.toggle('has-cta',v==='sess');closeSheet();scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{unlockAudio();show(b.dataset.v)});
 /* ---------- шторки ---------- */
 function openSheet(id){closeSheet();$('#'+id).classList.add('open');$('#dim').classList.add('open')}
@@ -374,16 +425,17 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-save]'),d=
  if(u){cur=S.mixes[+u.dataset.use];goStep(2);show('sess');toast('Курим «'+cur.name+'». Ставь угли')}});
 
 function strOk(v){const a=S.sel.strs||[];if(!a.length)return true;return a.some(k=>({light:v<=5,mid:v>=4&&v<=7,hard:v>=7})[k])}
-function localMix(){const av=S.tobs.filter(t=>t.qty!=='нет');const n=Math.min(+S.sel.cnt,av.length);if(n<1)return [];
+function localMix(){const av=S.tobs.filter(t=>t.qty!=='нет');const n=Math.min(+S.sel.cnt,av.length);if(n<1)return [];const T=taste();
  const want=[...new Set((S.sel.moods||[]).flatMap(k=>MOODCAT[k]||[]))];const wish=$('#wish').value.toLowerCase();
  const sc=combo=>{let s=0;for(let i=0;i<combo.length;i++)for(let j=i+1;j<combo.length;j++){const a=combo[i].cat,b=combo[j].cat;s+=(PAIR[a]||{})[b]||(PAIR[b]||{})[a]||-1}
-  combo.forEach(t=>{if(want.includes(t.cat))s+=2;if(wish&&(wish.includes(t.name.toLowerCase())||wish.includes(CATS[t.cat][0].toLowerCase().slice(0,5))))s+=3;if(t.qty==='мало')s-=.5});
+  if(T.bad.has(comboKey(combo)))s-=6;if(T.top.has(comboKey(combo)))s+=2;
+  combo.forEach(t=>{s+=(T.f[key(t.brand,t.name)]||0)*1.2+(T.c[t.cat]||0)*.3;if(want.includes(t.cat))s+=2;if(wish&&(wish.includes(t.name.toLowerCase())||wish.includes(CATS[t.cat][0].toLowerCase().slice(0,5))))s+=3;if(t.qty==='мало')s-=.5});
   const avg=combo.reduce((a,t)=>a+t.str,0)/combo.length;if(!strOk(avg))s-=4;if(new Set(combo.map(t=>t.cat)).size===1&&combo.length>2)s-=2;return s+Math.random()*1.5};
  const out=[];for(let k=0;k<400;k++){const pool=[...av].sort(()=>Math.random()-.5).slice(0,n);out.push([sc(pool),pool])}
  out.sort((a,b)=>b[0]-a[0]);const seen=new Set(),res=[];
  for(const [,c] of out){const key=c.map(t=>t.id).sort().join();if(seen.has(key))continue;seen.add(key);
   const base=c.length===2?[60,40]:c.length===3?[50,30,20]:[40,25,20,15];const ord=[...c].sort((a,b)=>(want.includes(b.cat)?1:0)-(want.includes(a.cat)?1:0));
-  res.push({name:[...new Set(ord.map(t=>CATS[t.cat][0].split(' ')[0]))].join(' + ')+(new Set(ord.map(t=>t.cat)).size===1?' соло':''),parts:ord.map((t,i)=>({id:t.id,pct:base[i]})),why:'Собрано по сочетаемости категорий и твоему настроению.',tip:'Основной вкус снизу и по центру, акценты сверху по краю. Рыхлая забивка, не выше бортика.'});if(res.length===3)break}
+  res.push({name:[...new Set(ord.map(t=>CATS[t.cat][0].split(' ')[0]))].join(' + ')+(new Set(ord.map(t=>t.cat)).size===1?' соло':''),parts:ord.map((t,i)=>({id:t.id,pct:base[i]})),why:T.n.all?'Собрано по сочетаемости, твоему настроению и оценкам из дневника.':'Собрано по сочетаемости категорий и твоему настроению.',tip:'Основной вкус снизу и по центру, акценты сверху по краю. Рыхлая забивка, не выше бортика.'});if(res.length===3)break}
  return res}
 
 let sample=null;
@@ -393,12 +445,13 @@ async function gen(){unlockAudio();if(busyGen)return;const av=S.tobs.filter(t=>t
  busyGen=true;last=[];pick=null;renderRes();updCta();
  let res=null;
  if(sample){try{
-  const inv=av.map(t=>({id:t.id,brand:t.brand,flavor:t.name,category:CATS[t.cat][0],strength:t.str,note:t.note||'',stock:t.qty}));
+  const T=taste(),lk=t=>{const v=T.f[key(t.brand,t.name)]||0;return v>=1?'любит':v>=.3?'нравится':v<=-1?'не зашёл':v<0?'так себе':''};
+  const inv=av.map(t=>({id:t.id,brand:t.brand,flavor:t.name,category:CATS[t.cat][0],strength:t.str,note:t.note||'',stock:t.qty,...(lk(t)?{diary:lk(t)}:{})}));
   const prompt=`Ты опытный кальянный миксолог. Собери 3 разных микса ТОЛЬКО из табаков с полки ниже (используй их id). В каждом миксе ровно ${S.sel.cnt} вкуса (или меньше, если на полке меньше), проценты целые и в сумме 100.
 Сетап: кальян ${HKFULL[S.sel.hk]||HKFULL.totem}, чаша Turkish Bowl Pro, калауд, 3 угля Maxflow. Курильщик любит крепкое — в совете по забивке учитывай этот сетап.
 Настроение (можно сочетать): ${moodsTxt()}. Крепость: ${strsTxt()}. Пожелание: ${$('#wish').value.trim()||'нет'}.
 Учитывай реальные вкусы брендов и крепость линеек; если знаешь крепость линейки точнее, чем указано в strength, опирайся на свои знания. Табаки с остатком «мало» ставь акцентом, а не базой.
-Полка (JSON): ${JSON.stringify(inv)}
+${diaryPrompt(T)}Полка (JSON): ${JSON.stringify(inv)}
 Ответь только JSON: {"mixes":[{"name":"короткое название на русском","parts":[{"id":"...","pct":50}],"why":"1–2 предложения, почему сочетается","tip":"как забить чашу (внакладку/секторами, что снизу)"}]}`;
   let v=null;try{v=await sample.json(prompt,{modelTier:'default'})}catch(e){if(e&&e.code==='not_granted'){sample=null;throw e}const r=await sample(prompt);v=JSON.parse((r.text.match(/\{[\s\S]*\}/)||['{}'])[0])}
   const ids=new Set(av.map(t=>t.id));
@@ -441,7 +494,7 @@ function renderStage(){
  if(step>1){
   if(cur){const m=hydrate(cur);$('#curMix').innerHTML=`<div class="done"><span class="ck">✓</span><div class="grow"><b>${esc(m.name)}</b><small>${m.parts.map(p=>(p.t?esc(p.t.name):'—')+' '+p.pct).join(' · ')}</small></div>${m.tip||m.why?'<button class="linkbtn" data-tip>Забивка</button>':''}</div><div class="tipbox" hidden><ul class="parts">${partsTxt(m)}</ul>${m.tip?`<p class="why"><b>Забивка:</b> ${esc(m.tip)}</p>`:''}${m.why?`<p class="why">${esc(m.why)}</p>`:''}</div>`}
   else $('#curMix').innerHTML='<div class="done"><span class="ck off">?</span><div class="grow"><b>Без микса</b><small>Только таймеры</small></div><button class="linkbtn" data-step="1">Выбрать</button></div>';
-  const nx={2:`Дальше: чаша · ${S.tm.bowl} мин под калаудом`,3:`Дальше: курим · ${S.tm.sess} мин${S.tm.flip?', смена углей каждые '+S.tm.flip:''}`,4:''}[step];
+  const nx={2:`Дальше: чаша · ${S.tm.bowl} мин под калаудом`,3:`Дальше: курим · ${S.tm.sess} мин${S.tm.flip?', смена углей каждые '+S.tm.flip:''}`,4:cur?'В конце — оценка в дневник: «Нииииихуёво», «Пойдёт» или «Еле докурил»':''}[step];
   $('#nextUp').textContent=nx;$('#nextUp').hidden=!nx}
  updCta()}
 $('#steps').onclick=e=>{const b=e.target.closest('[data-step]');if(b)goStep(+b.dataset.step)};
@@ -451,7 +504,7 @@ function ctaText(){
  if(step===1)return busyGen?'<span class="spin"></span>Мешаю…':(last.length&&pick!=null?'Беру этот → угли':'Собрать микс');
  if(step===2)return started('coal')?'Угли готовы → на чашу':`Поставить угли · ${S.tm.coal} мин`;
  if(step===3)return started('bowl')?'Чаша прогрета → курим':`Греть чашу · ${S.tm.bowl} мин`;
- return started('sess')?(endArm>Date.now()?'Точно закончить? Тапни ещё раз':'Закончить сессию'):`Начать сессию · ${S.tm.sess} мин`}
+ return started('sess')?(cur?'Закончить и оценить':endArm>Date.now()?'Точно закончить? Тапни ещё раз':'Закончить сессию'):`Начать сессию · ${S.tm.sess} мин`}
 let ctaLast='';function updCta(){const h=ctaText();if(h!==ctaLast){ctaLast=h;$('#cta').innerHTML=h}
  const ready=(step===2&&run.coal&&run.coal.done)||(step===3&&run.bowl&&run.bowl.done);$('#cta').classList.toggle('ready',!!ready);$('#cta').disabled=step===1&&busyGen}
 $('#cta').onclick=()=>{unlockAudio();
@@ -459,11 +512,13 @@ $('#cta').onclick=()=>{unlockAudio();
  if(step===2){if(!started('coal'))return start('coal');delete run.coal;paint('coal');goStep(3);start('bowl');return}
  if(step===3){if(!started('bowl'))return start('bowl');delete run.bowl;paint('bowl');goStep(4);start('sess');return}
  if(!started('sess'))return start('sess');
+ if(cur)return openRate();
  if(endArm<=Date.now()){endArm=Date.now()+3500;updCta();setTimeout(updCta,3600);return}
- TM.forEach(t=>reset(t.k));cur=null;last=[];pick=null;renderRes();goStep(1);toast('Сессия закрыта. Хорошо покурили, бро')};
+ endSession()};
+function endSession(msg){TM.forEach(t=>reset(t.k));cur=null;last=[];pick=null;renderRes();goStep(1);toast(msg||'Сессия закрыта. Хорошо покурили, бро')}
 setInterval(()=>{for(const t of TM){const k=t.k,r=run[k];if(!r||!r.end){continue}const left=(r.end-Date.now())/1000;
  if(k==='sess'&&S.tm.flip>0){const el=total(k)-left,n=Math.floor(el/(S.tm.flip*60));if(n>r.flipped&&left>5){r.flipped=n;beep(2,660);toast('Пора сменить / перевернуть угли')}}
- if(left<=0){r.end=0;r.left=0;r.done=true;$('#t-'+k).classList.add('done');beep(4);toast(MSG[k])}
+ if(left<=0){r.end=0;r.left=0;r.done=true;$('#t-'+k).classList.add('done');beep(4);toast(MSG[k]);if(k==='sess'&&cur&&step===4)openRate()}
  paint(k)}updCta()},250);
 TM.forEach(t=>paint(t.k));renderRes();renderStage();
 let lock=null;async function wake(){try{if(!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch(e){}}
@@ -478,7 +533,7 @@ function applyFlav(){let n=0;for(const t of S.tobs){const f=flavFor(t);if(!f)con
  if(n){save();renderList()}return n}
 async function loadFlav(){try{const db=await claude.use('db');if(!db)return;const v=docData(await db.doc('ref/flavors').get());
  if(v&&Array.isArray(v.items))FLAV=v.items.filter(x=>x&&x.brand&&x.name&&x.desc).map(x=>({brand:String(x.brand),name:String(x.name),desc:String(x.desc).slice(0,160),cat:String(x.cat||''),src:/^https:\/\//.test(x.src||'')?String(x.src):''}));
- applyFlav();
+applyFlav();loadPicks();
  /* просим еженедельное обновление найти описания для банок без проверенного описания (только бренд и вкус, без личных данных) */
  const need=S.tobs.filter(t=>t.src!=='ref').map(t=>{const r=refLookup(t.brand,t.name);return {brand:r?r.brand:t.brand,name:t.name}});
  const req=docData(await db.doc('ref/requests').get())||{};const have=new Set((req.items||[]).map(x=>norm(x.brand)+'|'+norm(x.name)));
@@ -517,8 +572,9 @@ async function loadRef(){try{const db=await claude.use('db');if(!db)return null;
  if(v&&Array.isArray(v.brands)&&v.brands.length){REF={updated:String(v.updated||''),brands:v.brands.filter(r=>r&&r.brand&&r.match).map(r=>({brand:String(r.brand),match:String(r.match),line:String(r.line||''),str:Math.min(10,Math.max(1,+r.str||5)),level:String(r.level||''),status:String(r.status||'')}))};refInfo()}return v}catch(e){return null}}
 loadRef();
 function busy(b,t){b.disabled=!!t;b.innerHTML=t?'<span class="spin"></span>'+t:'Обновить справочник сейчас'}
-$('#refBtn').onclick=async()=>{const b=$('#refBtn');busy(b,'Обновляю…');const was=REF.updated;let fired=false;
- try{const m=await claude.use('mcp');if(m){await m.callTool('Claude Code Remote','fire_trigger',{trigger_id:TRIG,text:'Ручной запуск из приложения: обнови справочник сейчас.'});fired=true}}catch(e){}
+async function fireTrig(text){try{const m=await claude.use('mcp');if(m){await m.callTool('Claude Code Remote','fire_trigger',{trigger_id:TRIG,text});return true}}catch(e){}return false}
+$('#refBtn').onclick=async()=>{const b=$('#refBtn');busy(b,'Обновляю…');const was=REF.updated;
+ const fired=await fireTrig('Ручной запуск из приложения: обнови справочник сейчас.');
  if(fired){toast('Запустил обновление с веб-поиском. Через 5–10 минут придёт пуш');busy(b,'Ищу в сети…');let n=0;const iv=setInterval(async()=>{n++;const v=await loadRef();
   if((v&&v.updated&&String(v.updated)!==was)||n>=15){clearInterval(iv);busy(b);if(n<15)toast('Справочник обновлён')}},60000);return}
  /* запасной путь: быстрая проверка силами Claude без поиска — добавляет бренды с полки, которых нет в справочнике */
@@ -534,12 +590,127 @@ $('#refBtn').onclick=async()=>{const b=$('#refBtn');busy(b,'Обновляю…'
   else toast('Новых данных нет')}catch(e){toast('Не получилось обновить, попробуй позже')}
  busy(b)};
 
+/* ---------- дневник сессий: оценки и обучение ---------- */
+const RW={top:2,ok:.5,bad:-2},RL={top:'Нииииихуёво',ok:'Пойдёт',bad:'Еле докурил'},RE={top:'🔥',ok:'👌',bad:'😮‍💨'};
+const comboKey=c=>c.map(t=>key(t.brand,t.name)).sort().join('+');
+const fmtDate=at=>new Date(at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* вес оценки: свежие сессии важнее старых; доля вкуса в миксе тоже учитывается */
+function taste(){const T={f:{},c:{},b:{},bad:new Set(),top:new Set(),n:{top:0,ok:0,bad:0,all:0},nm:{},cn:{},str:[]};
+ (S.diary||[]).forEach((e,i)=>{if(!RW[e.r])return;T.n[e.r]++;T.n.all++;const w=RW[e.r]*Math.pow(.97,i);const ps=(e.parts||[]).filter(p=>p.brand&&p.name);
+  if(ps.length>1){if(e.r==='bad')T.bad.add(comboKey(ps));if(e.r==='top')T.top.add(comboKey(ps))}
+  if(e.r==='top'&&e.str)T.str.push(e.str);
+  ps.forEach(p=>{const k=key(p.brand,p.name),x=w*(.5+(+p.pct||0)/100);T.f[k]=(T.f[k]||0)+x;T.nm[k]=p.brand+' — '+p.name;
+   T.c[p.cat]=(T.c[p.cat]||0)+x;const b=norm(p.brand);T.b[b]=(T.b[b]||0)+x;if(e.r==='top')T.cn[p.cat]=(T.cn[p.cat]||0)+1})});
+ return T}
+function tops(T,dir,n){return Object.entries(T.f).filter(([,v])=>dir>0?v>=.5:v<=-.5).sort((a,b)=>dir*(b[1]-a[1])).slice(0,n).map(([k])=>T.nm[k])}
+function diaryPrompt(T){if(!T.n.all)return '';const L=[],like=tops(T,1,8),dis=tops(T,-1,8);
+ const mx=r=>(S.diary||[]).filter(e=>e.r===r).slice(0,5).map(e=>e.name+' ('+(e.parts||[]).map(p=>p.name+' '+p.pct+'%').join(', ')+')');
+ L.push(`Дневник курильщика (${T.n.all} оценённых сессий). Учись на нём: вкусы и сочетания с оценкой «Нииииихуёво» используй чаще, с «Еле докурил» — реже и не повторяй провальные сочетания; один из трёх миксов можно сделать экспериментом. Поле diary у табака на полке — его отношение к вкусу.`);
+ if(like.length)L.push('Заходят: '+like.join('; ')+'.');if(dis.length)L.push('Не заходят: '+dis.join('; ')+'.');
+ const h=mx('top'),b=mx('bad');if(h.length)L.push('Хиты «Нииииихуёво»: '+h.join('; ')+'.');if(b.length)L.push('Провалы «Еле докурил»: '+b.join('; ')+'.');
+ return L.join('\n')+'\n'}
+let rateEdit=null;
+function openRate(id){rateEdit=id||null;const e=id?(S.diary||[]).find(x=>x.id===id):null;if(id&&!e)return;const m=e||cur;
+ $('#rateH').textContent=e?'Сменить оценку':'Как зашло, бро?';
+ $('#rateMix').textContent=m?'«'+m.name+'»'+(e?' · '+fmtDate(e.at):''):'';
+ $('#rateSkip').hidden=!!e;$('#rateBack').textContent=e?'Отмена':'Ещё курим';$('#rateHint').hidden=!!e;
+ document.querySelectorAll('#rateSheet .rate').forEach(b=>b.setAttribute('aria-pressed',!!e&&b.dataset.rate===e.r));
+ openSheet('rateSheet')}
+function logSession(r){if(!cur)return;const m=hydrate(cur);
+ const e={id:uid(),at:Date.now(),r,hk:S.sel.hk,name:String(cur.name||'Микс').slice(0,60),tip:String(cur.tip||'').slice(0,300),why:String(cur.why||'').slice(0,300),str:avgOf(m)||null,
+  parts:m.parts.map(p=>({id:p.id,pct:p.pct,brand:p.t?p.t.brand:'',name:p.t?p.t.name:'',cat:p.t?p.t.cat:'other'}))};
+ S.diary=[e,...(S.diary||[])].slice(0,300);save();renderDiary();pushTaste()}
+$('#rateSheet').addEventListener('click',e=>{const b=e.target.closest('[data-rate]');if(!b)return;const r=b.dataset.rate;closeSheet();
+ if(rateEdit){const d=(S.diary||[]).find(x=>x.id===rateEdit);rateEdit=null;if(d&&RW[r]){d.r=r;save();renderDiary();pushTaste();toast('Теперь: '+RE[r]+' '+RL[r])}return}
+ if(r==='skip')return endSession();
+ if(!RW[r])return;logSession(r);endSession({top:'Записал: Нииииихуёво 🔥 Буду предлагать чаще',ok:'Записал: Пойдёт 👌',bad:'Записал: Еле докурил. Такое буду предлагать реже'}[r])});
+
+/* ---------- экран дневника ---------- */
+let dtab='hist',dmore=30;
+$('#dseg').onclick=e=>{const b=e.target.closest('[data-dt]');if(!b)return;dtab=b.dataset.dt;$('#dseg').querySelectorAll('[data-dt]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderDiary()};
+function renderDiary(){if(view==='diary')$('#subt').textContent=subFor('diary');
+ $('#d-hist').hidden=dtab!=='hist';$('#d-buy').hidden=dtab!=='buy';
+ if(dtab==='buy')return renderBuy();
+ const D=(S.diary||[]).filter(e=>RL[e.r]),T=taste();
+ if(!D.length){$('#d-hist').innerHTML='<div class="card"><p class="big">Дневник пустой</p><p class="hint">Выбери микс на вкладке «Сессия», докури и в конце жми «Закончить и оценить». Три оценки: «Нииииихуёво», «Пойдёт», «Еле докурил». По ним учусь подбирать миксы и советовать, что купить.</p></div>';return}
+ const like=tops(T,1,3),dis=tops(T,-1,3);
+ let h=`<div class="card"><p class="lbl">Чему научился</p><div class="stats"><div><b>${T.n.top}</b><span>🔥<br>Нииииихуёво</span></div><div><b>${T.n.ok}</b><span>👌<br>Пойдёт</span></div><div><b>${T.n.bad}</b><span>😮‍💨<br>Еле докурил</span></div></div>
+ ${like.length?`<p class="learn"><b>Заходит:</b> ${like.map(esc).join(', ')}</p>`:''}${dis.length?`<p class="learn"><b>Не заходит:</b> ${dis.map(esc).join(', ')}</p>`:''}
+ <p class="hint">Подбор миксов это уже учитывает: любимое — чаще, провальное — реже.</p></div>`;
+ h+=D.slice(0,dmore).map(e=>`<div class="card dia"><div class="dia-h"><div><h2>${esc(e.name)}</h2><time>${fmtDate(e.at)} · ${esc(lbl(HKS,e.hk))}</time></div><span class="rb ${e.r}">${RE[e.r]} ${RL[e.r]}</span></div>
+ <ul class="parts">${(e.parts||[]).map(p=>{const c=(CATS[p.cat]||CATS.other)[1];return `<li><span class="dot" style="background:${c};color:${c}"></span><span>${p.brand?esc(p.brand)+' — '+esc(p.name):'(убран с полки)'}</span><span class="pct">${+p.pct||0}%</span></li>`}).join('')}</ul>
+ <div class="row3b"><button class="ghost" data-rerate="${esc(e.id)}">Сменить оценку</button><button class="hotbtn" data-again="${esc(e.id)}">Курить снова</button><button class="ghost" data-ddel="${esc(e.id)}" aria-label="Удалить запись">✕</button></div></div>`).join('');
+ if(D.length>dmore)h+=`<button class="ghost wide" id="dMore">Показать ещё</button>`;
+ $('#d-hist').innerHTML=h}
+$('#d-hist').onclick=e=>{const rr=e.target.closest('[data-rerate]'),ag=e.target.closest('[data-again]'),dd=e.target.closest('[data-ddel]');
+ if(e.target.closest('#dMore')){dmore+=30;renderDiary();return}
+ if(rr)openRate(rr.dataset.rerate);
+ if(ag){const d=(S.diary||[]).find(x=>x.id===ag.dataset.again);if(!d)return;
+  const ps=(d.parts||[]).map(p=>{const t=S.tobs.find(x=>x.id===p.id)||S.tobs.find(x=>key(x.brand,x.name)===key(p.brand,p.name));return t&&t.qty!=='нет'?{id:t.id,pct:+p.pct||0}:null});
+  const ok=ps.filter(Boolean);if(!ok.length)return toast('Этих табаков уже нет на полке');
+  const sum=ok.reduce((a,p)=>a+p.pct,0)||1;ok.forEach(p=>p.pct=Math.round(p.pct*100/sum));ok[0].pct+=100-ok.reduce((a,p)=>a+p.pct,0);
+  cur={name:d.name,parts:ok,tip:d.tip,why:d.why};show('sess');goStep(2);
+  toast(ok.length<ps.length?'Курим «'+d.name+'», но части вкусов нет на полке':'Курим «'+d.name+'». Ставь угли')}
+ if(dd){const i=S.diary.findIndex(x=>x.id===dd.dataset.ddel);if(i<0)return;const [r]=S.diary.splice(i,1);save();renderDiary();pushTaste();
+  toast('Запись удалена','Вернуть',()=>{S.diary.splice(i,0,r);save();renderDiary();pushTaste()})}};
+
+/* ---------- советы к покупке ----------
+   Кандидаты: ref/picks (раз в неделю собирает задача по расписанию с веб-поиском: htreviews, производители, магазины; у каждой банки src)
+   и ref/flavors. Приложение ничего не выдумывает: только сортирует по дневнику и прячет то, что уже на полке. */
+let PICKS=[],PICKS_UPD='';
+async function loadPicks(){try{const db=await claude.use('db');if(!db)return;const v=docData(await db.doc('ref/picks').get());
+ if(v&&Array.isArray(v.items)){PICKS=v.items.filter(x=>x&&x.brand&&x.name&&x.desc&&/^https:\/\//.test(x.src||'')).slice(0,200).map(x=>({brand:String(x.brand).slice(0,40),line:String(x.line||'').slice(0,40),name:String(x.name).slice(0,60),desc:String(x.desc).slice(0,200),cat:CATS[x.cat]?x.cat:'other',str:(+x.str>=1&&+x.str<=10)?Math.round(+x.str):null,rating:(+x.rating>0&&+x.rating<=5)?Math.round(+x.rating*10)/10:null,src:String(x.src)}));PICKS_UPD=String(v.updated||'')}
+ if(view==='diary')renderDiary()}catch(e){}}
+function onShelf(b,n){const nb=norm(b),nn=norm(n),r2=refLookup(b,n);return S.tobs.some(t=>{if(norm(t.name)!==nn)return false;const tb=norm(t.brand),r1=refLookup(t.brand,t.name);return tb===nb||tb.includes(nb)||nb.includes(tb)||(r1&&r2&&r1.brand===r2.brand)})}
+function buyList(){const T=taste(),seen=new Set(),out=[],skip=new Set(S.skipBuy||[]);
+ const pref=T.str.length?T.str.reduce((a,b)=>a+b,0)/T.str.length:7.5;
+ for(const x of [...PICKS,...FLAV.map(f=>({...f,line:'',str:null,rating:null}))]){const k=key(x.brand,x.name);if(seen.has(k)||skip.has(k)||!x.desc||!/^https:\/\//.test(x.src||''))continue;seen.add(k);if(onShelf(x.brand,x.name))continue;
+  const cat=CATS[x.cat]?x.cat:'other',rf=refLookup(x.brand,(x.line||'')+' '+x.name),str=x.str||(rf?rf.str:null),strSrc=x.str?'источник':rf?'справочник':'';
+  const ca=T.c[cat]||0,ba=T.b[norm(x.brand)]||(rf?T.b[norm(rf.brand)]||0:0);
+  let s=ca+ba*.3+(x.rating?(x.rating-4)*2:0)+(str?-Math.abs(str-pref)*.4:-.6);if(ca<=-1)s-=3;
+  const why=[];if(T.cn[cat]&&ca>0)why.push(`${CATS[cat][0]}: у тебя ${T.cn[cat]}× «Нииииихуёво»`);else if(ca<=-1)why.push(`${CATS[cat][0]} пока не заходили`);
+  if(ba>.5)why.push(`бренд ${x.brand} тебе заходит`);if(str&&str>=7)why.push('крепкий, как ты любишь');if(x.rating&&x.rating>=4.5)why.push('высокий рейтинг');
+  out.push({...x,cat,k,str,strSrc,s,why})}
+ return out.sort((a,b)=>b.s-a.s)}
+let buyN=8;
+function renderBuy(){const L=buyList(),T=taste();
+ let h=`<div class="card"><p class="lbl">Как подбираю</p><p class="hint" style="margin:0">Вкусы, которых нет на твоей полке. Список раз в неделю собирает Claude с веб-поиском по htreviews, сайтам производителей и магазинам. Описание, рейтинг и крепость — из источника, ссылка у каждой банки. Порядок — по твоему дневнику${T.n.all?` (${T.n.all} ${plural(T.n.all,'оценка','оценки','оценок')})`:': пока оценок нет, вперёд крепкое с высоким рейтингом'}.</p>
+ <p class="hint">${PICKS_UPD?'Список обновлён '+esc(PICKS_UPD)+' · '+PICKS.length+' '+plural(PICKS.length,'вкус','вкуса','вкусов'):'Список новинок ещё не собран'}</p><button class="btn-line" id="pickBtn">Найти новинки сейчас</button></div>`;
+ h+=L.length?L.slice(0,buyN).map(x=>{const c=CATS[x.cat];return `<div class="card buy"><div class="dia-h"><div><div class="nm">${esc(x.brand)} — ${esc(x.name)}</div><div class="meta">${x.line?esc(x.line)+' · ':''}${c[0]}${x.rating?` · <span class="rnum">★ ${x.rating}</span> на htreviews`:''}</div></div><span class="dot" style="background:${c[1]};color:${c[1]};margin-top:7px"></span></div>
+ <p class="desc">${esc(x.desc)}</p>${x.str?`<div class="meta">${strTxt(x.str)} <span class="tag">${x.strSrc==='справочник'?'по справочнику линеек':'по источнику'}</span></div>`:'<div class="meta">Крепость в источнике не указана</div>'}
+ ${x.why.length?`<p class="why">${esc(x.why.join(' · '))}</p>`:''}<a class="src" href="${esc(x.src)}" target="_blank" rel="noopener">Описание и отзывы ↗</a>
+ <div class="row2"><button class="ghost" data-nobuy="${esc(x.k)}">Скрыть</button><button class="hotbtn" data-bought="${esc(x.k)}">Купил → на полку</button></div></div>`}).join('')+(L.length>buyN?`<button class="ghost wide" id="buyMore">Ещё варианты</button>`:'')
+ :`<div class="card empty">${PICKS.length?'Всё из списка уже на полке или скрыто. Жми «Найти новинки сейчас».':'Пока пусто. Список заполнится после воскресного обновления — или жми «Найти новинки сейчас».'}</div>`;
+ $('#d-buy').innerHTML=h}
+let pickPoll=null;
+$('#d-buy').onclick=async e=>{const nb=e.target.closest('[data-nobuy]'),bt=e.target.closest('[data-bought]'),pb=e.target.closest('#pickBtn');
+ if(e.target.closest('#buyMore')){buyN+=8;renderBuy();return}
+ if(pb){if(pickPoll)return toast('Уже ищу, бро. Придёт пуш');pb.disabled=true;pb.innerHTML='<span class="spin"></span>Запускаю поиск…';
+  const ok=await fireTrig('Ручной запуск из приложения: найди новые вкусы к покупке (часть В) и обнови справочник.');
+  if(!ok){toast('Не смог запустить поиск: нужен доступ к Claude Code Remote');renderBuy();return}
+  toast('Ищу новинки в сети. Минут через 10 придёт пуш');pb.innerHTML='<span class="spin"></span>Ищу в сети…';const was=PICKS_UPD;let n=0;
+  pickPoll=setInterval(async()=>{n++;await loadPicks();if(PICKS_UPD!==was||n>=15){clearInterval(pickPoll);pickPoll=null;if(PICKS_UPD!==was)toast('Новинки обновлены');renderBuy()}},60000);return}
+ if(nb){const k=nb.dataset.nobuy;S.skipBuy=[...(S.skipBuy||[]),k].slice(-300);save();renderBuy();toast('Скрыл','Вернуть',()=>{S.skipBuy=S.skipBuy.filter(x=>x!==k);save();renderBuy()})}
+ if(bt){const x=buyList().find(y=>y.k===bt.dataset.bought);if(!x)return;const n=addTobs([{brand:x.brand,name:x.name}]);
+  const t=S.tobs.find(t=>key(t.brand,t.name)===key(x.brand,x.name));if(t&&t.src!=='ref'){t.note=x.desc.slice(0,160);t.cat=x.cat;t.srcUrl=x.src;t.src='ref';if(x.str)t.str=x.str}
+  save();renderList();renderBuy();toast(n?'На полке: '+x.brand+' — '+x.name:'Уже на полке')}};
+/* вкусовой профиль для поиска новинок: только категории и названия вкусов, без дат и истории */
+let tasteSent='',tasteQ=Promise.resolve();
+function pushTaste(){tasteQ=tasteQ.then(async()=>{try{if(!(S.diary||[]).length)return;const db=await claude.use('db');if(!db)return;const T=taste();
+ const cats=Object.entries(T.c).sort((a,b)=>b[1]-a[1]);
+ const v={likeCats:cats.filter(([,x])=>x>=.5).slice(0,5).map(([k])=>k),dislikeCats:cats.filter(([,x])=>x<=-1).slice(0,5).map(([k])=>k),
+  like:tops(T,1,10),dislike:tops(T,-1,10),strength:T.str.length?Math.round(T.str.reduce((a,b)=>a+b,0)/T.str.length):null,
+  have:S.tobs.filter(t=>t.qty!=='нет').slice(0,150).map(t=>t.brand+' — '+t.name)};
+ const j=JSON.stringify(v);if(j===tasteSent)return;await db.doc('ref/taste').set({...v,updated:today()});tasteSent=j}catch(e){}})}
+renderDiary();
+
 (async()=>{try{const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
  dbRef=db.collection('data/users/'+id).doc('bar');const snap=await dbRef.get();
  const v=snap&&(typeof snap.data==='function'?snap.data():(snap.data!==undefined?snap.data:snap));
  if(v&&Array.isArray(v.tobs)){S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(v)));try{localStorage.setItem('hookah-bar',JSON.stringify(S))}catch(e){}
-  if(!S.sel.hk)S.sel.hk='totem';renderSettings();renderList();renderSaved();
-  document.querySelectorAll('[data-min]').forEach(i=>i.value=S.tm[i.dataset.min]);TM.forEach(t=>paint(t.k));renderStage();show(view)}else save();await runImport();loadFlav()}catch(e){}})();
+  if(!S.sel.hk)S.sel.hk='totem';renderSettings();renderList();renderSaved();renderDiary();
+  document.querySelectorAll('[data-min]').forEach(i=>i.value=S.tm[i.dataset.min]);TM.forEach(t=>paint(t.k));renderStage();show(view)}else save();await runImport();loadFlav();pushTaste()}catch(e){}})();
 }
 </script>
 </body>
