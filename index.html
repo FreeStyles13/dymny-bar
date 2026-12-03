@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#140d10">
+<meta name="theme-color" content="#07050c">
 <title>Дымный бар</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: тёплый вечерний лаунж — лениво, дымно, со вкусом; обращение «бро»
    IDEA: сессия по шагам — микс → угли → чаша → курим; приложение ведёт само
    UX: одна большая кнопка «дальше» внизу под большим пальцем, настройки в шторках, крупные зоны нажатия, меньше шума
-   COLOUR and TYPE: слива-ночь, жар угля, латунь; Yeseva One для заголовков, Manrope для текста
+   COLOUR and TYPE: неон-бар — чёрный, розовый неон #ff3fc8 и оранжевый жар #ff6a00/#ffb000; Russo One для заголовков, Manrope для текста
    LAYOUT: телефон прежде всего; вкладки Сессия / Полка / Избранное */
 :root{color-scheme:dark;--bg:#140d10;--card:#21161a;--card2:#2b1d21;--line:rgba(240,201,138,.14);--ink:#f5ece4;--mute:#a8958c;--ember:#ff6a2b;--ember2:#ffa24a;--brass:#d9a35b;--brass2:#f0c98a;--ok:#9fe0b4}
 *{box-sizing:border-box;min-width:0}
@@ -22,7 +22,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-grad
 .embers{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .embers i{position:absolute;bottom:-8px;left:var(--x);width:var(--s,4px);height:var(--s,4px);border-radius:50%;background:#ffc078;box-shadow:0 0 6px 2px rgba(255,120,50,.7);opacity:0;will-change:transform,opacity;animation:spark var(--d,9s) linear var(--w,0s) infinite}
 @keyframes spark{0%{transform:translate(0,0);opacity:0}8%{opacity:.9}60%{opacity:.6}100%{transform:translate(var(--dx,20px),-60vh);opacity:0}}
-h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1,h2{font-family:"Russo One",sans-serif;font-weight:400;line-height:1.1;margin:0}
 h1{font-size:30px;color:var(--brass2)}
 h2{font-size:20px;color:var(--brass2)}
 .top{padding:max(16px,env(safe-area-inset-top)) 18px 6px;max-width:640px;margin:0 auto}
@@ -43,13 +43,25 @@ label{display:block;font-size:13px;color:var(--mute);font-weight:700;margin:12px
 .lbl{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:1.3px;margin:0 0 8px}
 .tag{font-size:13px;color:var(--mute)}
 .empty{color:var(--mute);text-align:center;padding:22px 12px}
-.big{font-family:"Yeseva One",serif;font-size:22px;color:var(--brass2);margin:0 0 4px}
+.big{font-family:"Russo One",sans-serif;font-size:22px;color:var(--brass2);margin:0 0 4px}
 /* шаги */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 14px}
 .steps button{min-height:44px;padding:0;border:0;background:none;display:flex;flex-direction:column;gap:6px;align-items:stretch;font-size:12px;font-weight:800;color:var(--mute)}
 .steps i{display:block;height:5px;border-radius:3px;background:#3a2a26}
 .steps .d i{background:var(--brass2)}.steps .d{color:var(--brass2)}
 .steps .a i{background:linear-gradient(90deg,#ffb35a,#ff5a1f);box-shadow:0 0 10px rgba(255,106,43,.6)}.steps .a{color:var(--ink)}
+/* настройки микса */
+.setup{padding:14px 14px 8px}
+.srow{margin:0 0 14px}
+.sl{font-size:13px;font-weight:800;color:var(--brass2);margin:0 0 8px}.sl small{font-weight:600;color:var(--mute);margin-left:6px}
+.setup .chip{min-height:44px}
+.chip[aria-pressed=true]::after{content:" ✓"}
+.wishd summary{min-height:44px;display:flex;align-items:center;color:var(--ember2);font-weight:800;cursor:pointer;list-style:none}
+.wishd summary::-webkit-details-marker{display:none}
+.wishd textarea{margin-top:6px}
+.setsum{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;text-align:left;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 14px;font-weight:700;font-size:14px}
+.setsum .grow{flex:1}
+.setsum .edit{flex:none;color:#fff;background:var(--card2);border:1px solid var(--ember);border-radius:12px;padding:8px 12px;font-weight:800}
 /* настройки-плашки */
 .pills{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;margin:0 -14px;padding-left:14px;padding-right:14px;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
@@ -61,7 +73,7 @@ label{display:block;font-size:13px;color:var(--mute);font-weight:700;margin:12px
 .opt.on{border:2px solid var(--ember);box-shadow:0 0 22px rgba(255,106,43,.22)}
 .opt-h{display:flex;align-items:center;gap:14px;width:100%;min-height:92px;border:0;border-radius:0;background:none;padding:12px 14px;text-align:left;font-weight:600}
 .opt-h svg{width:64px;height:64px;flex:none}
-.opt-t{flex:1;display:flex;flex-direction:column;gap:2px}.opt-t b{font-family:"Yeseva One",serif;font-weight:400;font-size:19px;color:var(--brass2)}.opt-t small{color:var(--mute);font-size:13px}
+.opt-t{flex:1;display:flex;flex-direction:column;gap:2px}.opt-t b{font-family:"Russo One",sans-serif;font-weight:400;font-size:19px;color:var(--brass2)}.opt-t small{color:var(--mute);font-size:13px}
 .radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--mute);flex:none}.opt.on .radio{border:7px solid var(--ember)}
 .opt-b{padding:0 14px 14px}
 .parts{list-style:none;margin:8px 0;padding:0}
@@ -86,7 +98,7 @@ label{display:block;font-size:13px;color:var(--mute);font-weight:700;margin:12px
 .ring{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:6px auto 10px}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.tv{font-family:"Yeseva One",serif;font-weight:400;font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
+.tv{font-family:"Russo One",sans-serif;font-weight:400;font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
 .ring small{color:var(--mute);font-size:13px}
 .ring::before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,107,53,.32),transparent 70%);opacity:0;transition:opacity .6s}
 .tm.run .ring::before{opacity:1;animation:glow 2.4s ease-in-out infinite}
@@ -101,7 +113,7 @@ label{display:block;font-size:13px;color:var(--mute);font-weight:700;margin:12px
 .setrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}.setrow label{display:flex;align-items:center;gap:8px;margin:6px 0 0}.setrow input{width:72px;text-align:center;min-height:44px}
 .next{color:var(--mute);font-size:14px;text-align:center;margin:2px 0 12px}
 /* большая кнопка */
-#cta{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));width:min(612px,calc(100% - 28px));min-height:62px;border:0;border-radius:18px;background:linear-gradient(180deg,#ff8a3d,#e0461b);color:#fff;font-family:"Yeseva One",serif;font-weight:400;font-size:21px;box-shadow:0 10px 30px rgba(255,90,30,.5);z-index:6;display:none;align-items:center;justify-content:center}
+#cta{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));width:min(612px,calc(100% - 28px));min-height:62px;border:0;border-radius:18px;background:linear-gradient(180deg,#ff8a3d,#e0461b);color:#fff;font-family:"Russo One",sans-serif;font-weight:400;font-size:21px;box-shadow:0 10px 30px rgba(255,90,30,.5);z-index:6;display:none;align-items:center;justify-content:center}
 body.has-cta #cta{display:flex}
 #cta:disabled{opacity:.75}
 #cta.ready{animation:pulse 1.2s ease-in-out infinite}
@@ -141,7 +153,7 @@ nav button[aria-current=true] svg{filter:drop-shadow(0 0 6px rgba(255,106,43,.7)
 .chip{min-height:44px;border-radius:999px;padding:0 15px;font-size:15px}
 .chip[aria-pressed=true]{background:linear-gradient(180deg,var(--brass2),var(--brass));border-color:transparent;color:#2a1209}
 .chip[data-k=hard]{color:var(--ember2)}.chip[data-k=hard][aria-pressed=true]{color:#2a1209}
-.btn-hot{width:100%;min-height:56px;margin-top:16px;background:linear-gradient(180deg,#ff8a3d,#e0461b);border:0;color:#fff;font-family:"Yeseva One",serif;font-weight:400;font-size:19px}
+.btn-hot{width:100%;min-height:56px;margin-top:16px;background:linear-gradient(180deg,#ff8a3d,#e0461b);border:0;color:#fff;font-family:"Russo One",sans-serif;font-weight:400;font-size:19px}
 .btn-line{width:100%;background:transparent;border:1px solid var(--brass);color:var(--brass2);border-radius:14px;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:800;cursor:pointer;margin:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:linear-gradient(180deg,#ff8a4d,#e2502a);color:#fff;padding:12px 18px;border-radius:16px;font-weight:800;z-index:30;display:none;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(255,107,53,.45)}
@@ -149,6 +161,27 @@ body.has-cta .toast{bottom:calc(162px + env(safe-area-inset-bottom))}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes s{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- тема «Неон» (выбор бро, 2026-12-03) ---------- */
+:root{--bg:#07050c;--card:#110b1c;--card2:#1b1230;--line:rgba(255,63,200,.3);--ink:#f2eefc;--mute:#9a90b5;--ember:#ff3fc8;--ember2:#ffb000;--brass:#ff3fc8;--brass2:#ff9ae6}
+body::before{background:radial-gradient(100% 45% at 50% 115%,rgba(255,106,0,.32),transparent 65%),radial-gradient(80% 40% at 100% 5%,rgba(140,40,255,.32),transparent 70%),#07050c}
+h1,h2,.big,.opt-t b,.tv{font-family:"Russo One",sans-serif;font-weight:400}
+h1{font-size:32px;color:#fff;text-shadow:0 0 6px #ff3fc8,0 0 18px #ff3fc8,0 0 36px rgba(255,63,200,.6)}
+h2,.big,.opt-t b{color:#ffd6f4;text-shadow:0 0 10px rgba(255,63,200,.7)}
+.kicker b{color:#ffb000;text-shadow:0 0 8px rgba(255,176,0,.8)}
+.card,.opt{border:1px solid rgba(255,63,200,.5);box-shadow:0 0 18px rgba(255,63,200,.18),inset 0 0 18px rgba(140,40,255,.1)}
+.opt.on{border:2px solid #ff3fc8;box-shadow:0 0 24px rgba(255,63,200,.5)}
+.chip,.pill{background:transparent}
+.chip[aria-pressed=true],.pill.on{background:transparent;color:#fff;border-color:#ff3fc8;box-shadow:0 0 10px #ff3fc8,inset 0 0 10px rgba(255,63,200,.5)}
+#cta,.btn-hot,.hotbtn,.plus{background:linear-gradient(90deg,#ff6a00,#ff3fc8);box-shadow:0 0 26px rgba(255,63,200,.6);font-family:"Russo One",sans-serif;font-weight:400}
+.steps .a i{background:linear-gradient(90deg,#ffb000,#ff3fc8);box-shadow:0 0 10px #ff3fc8}
+nav button[aria-current=true]{color:#fff;text-shadow:0 0 8px #ff3fc8}
+.sl{color:#ff9ae6}
+.setsum .edit{border-color:#ff3fc8;box-shadow:0 0 10px rgba(255,63,200,.5)}
+.wishd summary,.linkbtn{color:#ffb000}
+.chip[data-k=hard],.chip[data-k=hard][aria-pressed=true]{color:#ffb000}
+.steps .d i{background:#ff9ae6}
+.tm.run .arc{filter:drop-shadow(0 0 8px #ff3fc8)}
+.embers i{background:#ffd0f0;box-shadow:0 0 6px 2px rgba(255,63,200,.6)}
 </style>
 </head>
 <body class="has-cta">
@@ -159,7 +192,14 @@ body.has-cta .toast{bottom:calc(162px + env(safe-area-inset-bottom))}
 <section class="view on" id="v-sess"><div class="wrap">
   <div class="steps" id="steps"></div>
   <div id="s1">
-    <div class="pills" id="pills" aria-label="Настройки микса"></div>
+    <div class="card setup" id="setup">
+      <div class="srow"><p class="sl">Кальян</p><div class="chips" id="hks"></div></div>
+      <div class="srow"><p class="sl">Крепость <small>можно несколько</small></p><div class="chips" id="strs"></div></div>
+      <div class="srow"><p class="sl">Вкус <small>можно несколько</small></p><div class="chips" id="moods"></div></div>
+      <div class="srow"><p class="sl">Сколько вкусов</p><div class="chips" id="cnts"></div></div>
+      <details class="wishd"><summary>+ Пожелание своими словами</summary><textarea id="wish" placeholder="например: ягодное с холодком, но не приторное"></textarea></details>
+    </div>
+    <button class="setsum" id="setsum" hidden><span class="grow" id="sumTxt"></span><span class="edit">Изменить</span></button>
     <div id="results"></div>
     <p class="hint" id="aiNote" style="text-align:center"></p>
     <button class="skip" id="skip">Без микса — сразу к углям</button>
@@ -191,15 +231,6 @@ body.has-cta .toast{bottom:calc(162px + env(safe-area-inset-bottom))}
 </nav>
 
 <div id="dim"></div>
-<div class="sheet" id="mixSheet" role="dialog" aria-label="Настройки микса"><div class="grab"></div>
-  <h2>Какой микс?</h2>
-  <label>Кальян</label><div class="chips" id="hks"></div>
-  <label>Крепость</label><div class="chips" id="strs"></div>
-  <label>Настроение</label><div class="chips" id="moods"></div>
-  <label>Сколько вкусов</label><div class="chips" id="cnts"></div>
-  <label for="wish">Пожелание своими словами</label><textarea id="wish" placeholder="например: ягодное с холодком, но не приторное"></textarea>
-  <button class="btn-hot" data-close>Готово</button>
-</div>
 <div class="sheet" id="addSheet" role="dialog" aria-label="Добавить табак"><div class="grab"></div>
   <h2>Добавить на полку</h2>
   <form id="addF">
@@ -223,6 +254,7 @@ const PAIR={berry:{cold:3,citrus:2,dessert:2,flower:2,fruit:2,berry:1,drink:2,tr
 const MOODS=[['fresh','Свежий'],['sweet','Сладкий'],['sour','С кислинкой'],['dessert','Десертный'],['spicy','Пряный'],['surprise','Удиви']];
 const MOODCAT={fresh:['cold','citrus','herb'],sweet:['berry','tropic','dessert','fruit'],sour:['citrus','berry'],dessert:['dessert','nut','drink'],spicy:['spice','dessert'],surprise:[]};
 const STRS=[['any','Любая'],['light','Лёгкий'],['mid','Средний'],['hard','Крепкий']];
+const STRM=STRS.filter(x=>x[0]!=='any');
 const CNTS=[['2','2 вкуса'],['3','3 вкуса'],['4','4 вкуса']];
 const HKS=[['totem','Totem'],['mamay','Mamay TRC'],['echo','Alpha Echo']];
 const HKFULL={totem:'El Bomber Totem',mamay:'Mamay Custom TRC',echo:'Alpha Hookah Echo'};
@@ -233,7 +265,7 @@ const DEF={tobs:[
  {id:uid(),brand:'Satyr',name:'Чёрная смородина',cat:'berry',str:7,qty:'есть',src:'guess'},
  {id:uid(),brand:'North Professional',name:'Холодная черника',cat:'berry',str:8,qty:'есть',src:'guess'},
  {id:uid(),brand:'Darkside',name:'Sabotage',cat:'other',str:7,qty:'есть',src:'guess'}],
- mixes:[],tm:{coal:8,bowl:6,sess:60,flip:15},sel:{mood:'fresh',str:'hard',cnt:'3',hk:'totem'}};
+ mixes:[],tm:{coal:8,bowl:6,sess:60,flip:15},sel:{mood:'fresh',str:'hard',cnt:'3',hk:'totem',strs:['hard'],moods:['fresh']}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const l=localStorage.getItem('hookah-bar');if(l)S=Object.assign(S,JSON.parse(l))}catch(e){}
 let dbRef=null,saveT=null;
@@ -244,7 +276,11 @@ function toast(t,act,fn){const e=$('#toast');e.textContent=t;if(act){const b=doc
 
 /* ---------- navigation ---------- */
 const HEAD={sess:'Сессия',stash:'Полка',fav:'Избранное'};
-function subFor(v){if(v==='sess')return lbl(HKS,S.sel.hk)+' · '+(S.sel.str==='any'?'любая крепость':lbl(STRS,S.sel.str).toLowerCase());
+function normSel(){const x=S.sel;if(!x.hk)x.hk='totem';if(!Array.isArray(x.strs))x.strs=x.str==='any'?[]:[x.str||'hard'];if(!Array.isArray(x.moods))x.moods=[x.mood||'fresh'];
+ x.strs=x.strs.filter(k=>STRM.some(m=>m[0]===k));x.moods=x.moods.filter(k=>MOODS.some(m=>m[0]===k))}
+const strsTxt=()=>S.sel.strs.length?S.sel.strs.map(k=>lbl(STRS,k).toLowerCase()).join(' или '):'любая';
+const moodsTxt=()=>S.sel.moods.length?S.sel.moods.map(k=>lbl(MOODS,k).toLowerCase()).join(' + '):'любое';
+function subFor(v){if(v==='sess')return lbl(HKS,S.sel.hk)+' · '+(S.sel.strs.length?strsTxt():'любая крепость');
  if(v==='stash')return S.tobs.filter(t=>t.qty!=='нет').length+' в наличии'+(S.tobs.some(t=>t.qty==='мало')?' · '+S.tobs.filter(t=>t.qty==='мало').length+' заканчиваются':'');
  return S.mixes.length?S.mixes.length+' '+plural(S.mixes.length,'микс','микса','миксов'):'Сохраняй удачные миксы'}
 const lbl=(list,k)=>(list.find(x=>x[0]===k)||list[0])[1];
@@ -262,13 +298,17 @@ $('#dim').onclick=closeSheet;document.addEventListener('click',e=>{if(e.target.c
 /* ---------- chips ---------- */
 function chips(el,list,key){el.innerHTML=list.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${S.sel[key]===k}">${t}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.sel[key]=b.dataset.k;save();chips(el,list,key);renderPills()}}
+function chipsM(el,list,key){const a=S.sel[key];el.innerHTML=list.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${a.includes(k)}">${k==='hard'?'<i class="fl"></i>':''}${t}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,i=S.sel[key].indexOf(k);if(i<0)S.sel[key].push(k);else S.sel[key].splice(i,1);save();chipsM(el,list,key);renderPills()}}
 if(!S.sel.hk)S.sel.hk='totem';
-function renderSettings(){chips($('#hks'),HKS,'hk');chips($('#moods'),MOODS,'mood');chips($('#strs'),STRS,'str');chips($('#cnts'),CNTS,'cnt');renderPills()}
-function renderPills(){const w=$('#wish').value.trim();
- $('#pills').innerHTML=[lbl(HKS,S.sel.hk),(S.sel.str==='hard'?'<i class="fl"></i>':'')+lbl(STRS,S.sel.str),lbl(MOODS,S.sel.mood),lbl(CNTS,S.sel.cnt),w?'«'+esc(w.slice(0,18))+(w.length>18?'…':'')+'»':'+ пожелание'].map((t,i)=>`<button class="pill${i<2&&S.sel.str==='hard'&&i===1?' hot':''}" data-open="mixSheet">${t}</button>`).join('');
+function renderSettings(){normSel();chips($('#hks'),HKS,'hk');chipsM($('#strs'),STRM,'strs');chipsM($('#moods'),MOODS,'moods');chips($('#cnts'),CNTS,'cnt');renderPills()}
+function renderPills(){const w=$('#wish').value.trim(),has=last.length>0||busyGen;
+ $('#sumTxt').textContent=[lbl(HKS,S.sel.hk),S.sel.strs.length?strsTxt():'любая крепость',moodsTxt(),lbl(CNTS,S.sel.cnt)].join(' · ')+(w?' · «'+w.slice(0,24)+(w.length>24?'…':'')+'»':'');
+ $('#setup').hidden=has;$('#setsum').hidden=!has;
  if(view==='sess')$('#subt').textContent=subFor('sess')}
+$('#setsum').onclick=()=>{last=[];pick=null;renderRes();updCta();scrollTo({top:0,behavior:'smooth'})};
 $('#wish').oninput=renderPills;
-renderSettings();
+normSel();chips($('#hks'),HKS,'hk');chipsM($('#strs'),STRM,'strs');chipsM($('#moods'),MOODS,'moods');chips($('#cnts'),CNTS,'cnt');
 {const h=new Date().getHours();$('#hi').textContent=h<5?'ночь, бро':h<12?'утро, бро':h<17?'день, бро':'вечер, бро'}
 
 /* ---------- stash ---------- */
@@ -318,8 +358,8 @@ const avgOf=m=>Math.round(m.parts.reduce((s,p)=>s+(p.t?p.t.str*p.pct:0),0)/100);
 const partsTxt=m=>m.parts.map(p=>`<li><span class="dot" style="background:${p.color};color:${p.color}"></span><span>${p.t?esc(p.t.brand)+' — '+esc(p.t.name):'(убран с полки)'}</span><span class="pct">${p.pct}%</span></li>`).join('');
 const strTxt=a=>`<span class="sline">${strBar(a)} <span class="tag">${a}/10</span>${a>=7?'<span class="strong">крепко</span>':''}</span>`;
 let last=[],pick=null,cur=null,step=1,busyGen=false,endArm=0;
-function renderRes(){const el=$('#results');
- if(!last.length){el.innerHTML=busyGen?'<div class="card empty"><span class="spin"></span>Мешаю…</div>':'<div class="card intro"><p class="big">Что курим сегодня?</p><p class="hint">Настрой микс плашками выше и жми кнопку внизу. Подберу 3 варианта из того, что есть на полке.</p></div>';return}
+function renderRes(){const el=$('#results');renderPills();
+ if(!last.length){el.innerHTML=busyGen?'<div class="card empty"><span class="spin"></span>Мешаю…</div>':'<div class="card intro"><p class="big">Что курим сегодня?</p><p class="hint">Отметь, что хочешь, выше и жми кнопку внизу. Подберу 3 варианта из того, что есть на полке.</p></div>';return}
  el.innerHTML=last.map((m0,i)=>{const m=hydrate(m0),a=avgOf(m),on=i===pick;return `<div class="opt${on?' on':''}"><button class="opt-h" data-pick="${i}" aria-pressed="${on}">${bowl(m.parts)}<span class="opt-t"><b>${esc(m.name)}</b><small>${m.parts.map(p=>p.t?esc(p.t.name):'—').join(' · ')}</small>${strTxt(a)}</span><span class="radio"></span></button>
  ${on?`<div class="opt-b"><ul class="parts">${partsTxt(m)}</ul>${m.why?`<p class="why">${esc(m.why)}</p>`:''}${m.tip?`<p class="why"><b>Забивка:</b> ${esc(m.tip)}</p>`:''}<button class="ghost" data-save="${i}">♡ В избранное</button></div>`:''}</div>`}).join('')+
  `<button class="ghost wide" id="regen">↻ Другие варианты</button>`}
@@ -333,9 +373,9 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-save]'),d=
  if(d){const i=+d.dataset.del,[r]=S.mixes.splice(i,1);save();renderSaved();toast('Удалён: '+r.name,'Вернуть',()=>{S.mixes.splice(i,0,r);save();renderSaved()})}
  if(u){cur=S.mixes[+u.dataset.use];goStep(2);show('sess');toast('Курим «'+cur.name+'». Ставь угли')}});
 
-function strOk(v){return {any:1,light:v<=5,mid:v>=4&&v<=7,hard:v>=7}[S.sel.str]}
+function strOk(v){const a=S.sel.strs||[];if(!a.length)return true;return a.some(k=>({light:v<=5,mid:v>=4&&v<=7,hard:v>=7})[k])}
 function localMix(){const av=S.tobs.filter(t=>t.qty!=='нет');const n=Math.min(+S.sel.cnt,av.length);if(n<1)return [];
- const want=MOODCAT[S.sel.mood]||[];const wish=$('#wish').value.toLowerCase();
+ const want=[...new Set((S.sel.moods||[]).flatMap(k=>MOODCAT[k]||[]))];const wish=$('#wish').value.toLowerCase();
  const sc=combo=>{let s=0;for(let i=0;i<combo.length;i++)for(let j=i+1;j<combo.length;j++){const a=combo[i].cat,b=combo[j].cat;s+=(PAIR[a]||{})[b]||(PAIR[b]||{})[a]||-1}
   combo.forEach(t=>{if(want.includes(t.cat))s+=2;if(wish&&(wish.includes(t.name.toLowerCase())||wish.includes(CATS[t.cat][0].toLowerCase().slice(0,5))))s+=3;if(t.qty==='мало')s-=.5});
   const avg=combo.reduce((a,t)=>a+t.str,0)/combo.length;if(!strOk(avg))s-=4;if(new Set(combo.map(t=>t.cat)).size===1&&combo.length>2)s-=2;return s+Math.random()*1.5};
@@ -356,7 +396,7 @@ async function gen(){unlockAudio();if(busyGen)return;const av=S.tobs.filter(t=>t
   const inv=av.map(t=>({id:t.id,brand:t.brand,flavor:t.name,category:CATS[t.cat][0],strength:t.str,note:t.note||'',stock:t.qty}));
   const prompt=`Ты опытный кальянный миксолог. Собери 3 разных микса ТОЛЬКО из табаков с полки ниже (используй их id). В каждом миксе ровно ${S.sel.cnt} вкуса (или меньше, если на полке меньше), проценты целые и в сумме 100.
 Сетап: кальян ${HKFULL[S.sel.hk]||HKFULL.totem}, чаша Turkish Bowl Pro, калауд, 3 угля Maxflow. Курильщик любит крепкое — в совете по забивке учитывай этот сетап.
-Настроение: ${MOODS.find(m=>m[0]===S.sel.mood)[1]}. Крепость: ${STRS.find(m=>m[0]===S.sel.str)[1]}. Пожелание: ${$('#wish').value.trim()||'нет'}.
+Настроение (можно сочетать): ${moodsTxt()}. Крепость: ${strsTxt()}. Пожелание: ${$('#wish').value.trim()||'нет'}.
 Учитывай реальные вкусы брендов и крепость линеек; если знаешь крепость линейки точнее, чем указано в strength, опирайся на свои знания. Табаки с остатком «мало» ставь акцентом, а не базой.
 Полка (JSON): ${JSON.stringify(inv)}
 Ответь только JSON: {"mixes":[{"name":"короткое название на русском","parts":[{"id":"...","pct":50}],"why":"1–2 предложения, почему сочетается","tip":"как забить чашу (внакладку/секторами, что снизу)"}]}`;
