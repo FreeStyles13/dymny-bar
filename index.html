@@ -94,7 +94,7 @@ label{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:12px
 .ck{width:30px;height:30px;border-radius:50%;background:var(--brass2);color:#2a1209;display:grid;place-items:center;font-weight:600;flex:none}.ck.off{background:var(--card2);color:var(--mute)}
 .tipbox{margin-top:8px}
 /* таймеры */
-.tm{text-align:center}
+.tm{text-align:center}.tm.done{display:block}
 .ring{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:6px auto 10px}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -540,7 +540,7 @@ nav .brand{display:none}
 .pbar i,.hb li i{background:var(--n1);box-shadow:none}
 .at .pbar i{box-shadow:none}
 /* оценки */
-.rate{background:transparent}
+.rate:not(.r-top){background:transparent}
 .rate .e{display:inline-grid}.rate .e svg,.ri{width:20px;height:20px;vertical-align:-4px}
 .stats span .ri{width:18px;height:18px;color:var(--ink2)}
 .r-ok,.r-bad{border:1px solid var(--line2);color:var(--ink);box-shadow:none}
@@ -642,6 +642,78 @@ nav .brand{display:none}
  .hero .xpb{grid-column:3;grid-row:1}
  .hero .nickbtn{grid-column:2/-1}
 }
+/* ---------- живые сцены таймеров ---------- */
+.ring{width:min(264px,72vw)}
+.ring svg.rg{transform:rotate(-90deg)}
+.ring::before{display:none}
+.scene{position:absolute;inset:10%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 62%,#1d1a22,#0d0c11 72%);box-shadow:inset 0 0 0 1px var(--line)}
+.ring .scene svg{position:static;display:block;width:100%;height:100%;transform:none}
+.scene *{transform-box:fill-box}
+.scene .a{animation-play-state:paused}
+.tm.run .scene .a,.tm.done .scene .a{animation-play-state:running}
+.tvw{display:flex;flex-direction:column;align-items:center;gap:2px;margin:-2px 0 6px}
+.tvw small{color:var(--mute);font-size:13px}
+.hkcap{color:var(--ink2);font-size:13px;margin:-2px 0 4px}
+/* угли: разгораются вместе с таймером */
+.coal .hot{opacity:clamp(0,calc(var(--p,0)*1.6 - var(--d)),1)}
+.coal .ash{opacity:clamp(0,calc(var(--p,0)*2.4 - 1.4 - var(--d)),.9)}
+.coal .crk{opacity:clamp(0,calc(var(--p,0)*2 - .5),1);animation:flick 1.8s ease-in-out infinite}
+.coil{opacity:clamp(0,calc(var(--p,0)*2),.85)}
+.halo{opacity:calc(var(--p,0)*.9);transform-origin:center;animation:breathe 3s ease-in-out infinite}
+.sparks{opacity:clamp(0,calc(var(--p,0)*2 - .3),1)}
+.tm:not(.run) .sparks{opacity:0}
+.spark{animation:spark 2s ease-out infinite}
+@keyframes spark{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-70px);opacity:0}}
+@keyframes breathe{50%{transform:scale(1.06);opacity:calc(var(--p,0)*.6)}}
+.tm.done .coal .hot{opacity:1;animation:hotpulse 1.4s ease-in-out infinite}
+.tm.done .halo{opacity:1;animation:donepulse 1.4s ease-in-out infinite}
+.tm.done .sparks{opacity:1}
+@keyframes hotpulse{50%{opacity:.78}}
+@keyframes donepulse{50%{opacity:.55;transform:scale(1.08)}}
+/* чаша: табак темнеет сверху вниз, сверху тянется дымок */
+.burn{transform-origin:top;transform:scaleY(var(--p,0));opacity:.55}
+.front{transform-origin:top;transform:scaleY(calc(.15 + var(--p,0)*.95))}
+.tm:not(.run):not(.done) .front{opacity:calc(var(--p,0)*1.2)}
+.heats{opacity:clamp(0,calc(var(--p,0)*3),1)}
+.heat{animation:heat 1.2s linear infinite}
+@keyframes heat{0%{transform:translateY(-4px);opacity:0}40%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+.wisps{opacity:clamp(0,calc(var(--p,0)*2.2 - .7),1)}
+.tm.done .wisps{opacity:1}
+.wisp{transform-origin:bottom;animation:wisp 3.9s ease-in-out infinite;opacity:.6}
+@keyframes wisp{0%{transform:translateY(8px) scaleY(.6);opacity:0}30%{opacity:.9}100%{transform:translateY(-14px) scaleY(1.15);opacity:0}}
+.kc .kh{opacity:calc(1 - var(--c,0)*.75);animation:flick 2.2s ease-in-out infinite}
+#t-bowl .kc .kh{opacity:.9}
+/* курим: колба булькает, дым цветами микса */
+.puff{transform-origin:center;animation:puff 6s ease-out infinite;opacity:.3}
+@keyframes puff{0%{transform:translate(0,0) scale(.25);opacity:0}12%{opacity:.85}100%{transform:translate(var(--x),var(--y)) scale(2.4);opacity:0}}
+.tm:not(.run) .puffs{opacity:.35}
+.bub{animation:bub .9s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+.tm:not(.run) .bubs{opacity:0}
+.haze{opacity:.05;animation:haze 6s ease-in-out infinite}
+@keyframes haze{0%,100%{opacity:.04}35%{opacity:.22}}
+/* смена углей */
+.tm.due .kc .kh{opacity:.18;animation:dim 1.6s ease-in-out infinite}
+@keyframes dim{50%{opacity:.4}}
+.flipbox{display:none;align-items:center;gap:10px;margin:2px 0 8px;padding:10px 12px;border:1px solid rgba(var(--n1r),.55);border-radius:14px;background:var(--card2);text-align:left}
+.tm.due .flipbox{display:flex}
+.flipbox p{flex:1;margin:0;font-size:14px;color:var(--ink)}
+.flipbox button{flex:none;min-height:44px;background:var(--n1);color:var(--on);border:0;border-radius:10px;padding:0 14px;font-weight:600}
+.tm.fresh .kc .kh{animation:fresh 1.2s var(--ease) both}
+.tm.fresh .kc{animation:drop .6s var(--ease) both}
+@keyframes fresh{0%{opacity:0}40%{opacity:1}70%{opacity:.7}100%{opacity:1}}
+@keyframes drop{0%{transform:translateY(-10px);opacity:0}100%{transform:none;opacity:1}}
+/* финал: дымное кольцо */
+#finale{position:fixed;inset:0;z-index:20;pointer-events:none;display:grid;place-items:center}
+#finale[hidden]{display:none}
+#finale svg{width:min(70vw,360px);height:auto}
+#finale .ringg{transform-box:fill-box;transform-origin:center;opacity:0}
+#finale.go .ringg{animation:sring 2.2s var(--ease) forwards}
+@keyframes sring{0%{transform:translateY(42vh) scale(.2);opacity:0}25%{opacity:1}55%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-6vh) scale(1.7);opacity:0}}
+#rateSheet.fromring>*{animation:fromring .55s var(--ease) both}
+#rateSheet.fromring>*:nth-child(2){animation-delay:.05s}#rateSheet.fromring>*:nth-child(3){animation-delay:.1s}#rateSheet.fromring>*:nth-child(4){animation-delay:.15s}
+@keyframes fromring{0%{opacity:0;transform:translateY(-18px) scale(.96)}100%{opacity:1;transform:none}}
+@media(min-width:1000px){.ring{width:300px}}
 </style>
 </head>
 <body class="has-cta">
@@ -723,7 +795,7 @@ nav .brand{display:none}
   <button data-v="prof" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Профиль</button>
 </nav>
 
-<div id="dim"></div>
+<div id="dim"></div><div id="finale" hidden></div>
 <div class="sheet" id="addSheet" role="dialog" aria-label="Добавить табак"><div class="grab"></div>
   <h2>Добавить на полку</h2>
   <form id="addF">
@@ -778,6 +850,10 @@ const STRS=[['any','Любая'],['light','Лёгкий'],['mid','Средний
 const STRM=STRS.filter(x=>x[0]!=='any');
 const CNTS=[['2','2 вкуса'],['3','3 вкуса'],['4','4 вкуса']];
 const HKS=[['totem','Totem'],['mamay','Mamay TRC'],['echo','Alpha Echo']];
+const HKSEL=[['auto','Подберёт Claude'],...HKS];const hkLbl=k=>k==='auto'?'кальян подберёт Claude':lbl(HKS,k);
+function hkOf(m){return HKFULL[S.sel.hk]?S.sel.hk:m&&HKFULL[m.hk]?m.hk:hkFree(0)}
+/* если кальян не задан руками: тот, на котором дольше не курил */
+function hkFree(i){const D=(S.diary||[]).slice(0,30),n={};HKS.forEach(([k])=>n[k]=0);D.forEach(e=>{if(n[e.hk]!=null)n[e.hk]++});return HKS.map(([k])=>k).sort((a,b)=>n[a]-n[b])[(i||0)%3]}
 const HKFULL={totem:'El Bomber Totem',mamay:'Mamay Custom TRC',echo:'Alpha Hookah Echo'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -786,7 +862,7 @@ const DEF={tobs:[
  {id:uid(),brand:'Satyr',name:'Чёрная смородина',cat:'berry',str:7,qty:'есть',src:'guess'},
  {id:uid(),brand:'North Professional',name:'Холодная черника',cat:'berry',str:8,qty:'есть',src:'guess'},
  {id:uid(),brand:'Darkside',name:'Sabotage',cat:'other',str:7,qty:'есть',src:'guess'}],
- mixes:[],diary:[],skipBuy:[],grams:20,elo:{},dmon:{},ach:{},fin:[],glance:false,tm:{coal:8,bowl:6,sess:60,flip:15},sel:{mood:'fresh',str:'hard',cnt:'3',hk:'totem',strs:['hard'],moods:['fresh']}};
+ mixes:[],diary:[],skipBuy:[],grams:20,elo:{},dmon:{},ach:{},fin:[],glance:false,tm:{coal:8,bowl:6,sess:60,flip:15},sel:{mood:'fresh',str:'hard',cnt:'3',hk:'auto',strs:['hard'],moods:['fresh']}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const l=localStorage.getItem('hookah-bar');if(l)S=Object.assign(S,JSON.parse(l))}catch(e){}
 let dbRef=null,saveT=null;
@@ -797,11 +873,11 @@ function toast(t,act,fn){const e=$('#toast');e.textContent=t;if(act){const b=doc
 
 /* ---------- navigation ---------- */
 const HEAD={sess:'Сессия',stash:'Полка',duel:'Дуэль вкусов',fav:'Избранное',diary:'Дневник',prof:'Профиль'};
-function normSel(){const x=S.sel;if(!x.hk)x.hk='totem';if(!Array.isArray(x.strs))x.strs=x.str==='any'?[]:[x.str||'hard'];if(!Array.isArray(x.moods))x.moods=[x.mood||'fresh'];
+function normSel(){const x=S.sel;if(!x.hk)x.hk='auto';if(!S.hkAuto){S.hkAuto=1;x.hk='auto'}if(!Array.isArray(x.strs))x.strs=x.str==='any'?[]:[x.str||'hard'];if(!Array.isArray(x.moods))x.moods=[x.mood||'fresh'];
  x.strs=x.strs.filter(k=>STRM.some(m=>m[0]===k));x.moods=x.moods.filter(k=>MOODS.some(m=>m[0]===k))}
 const strsTxt=()=>S.sel.strs.length?S.sel.strs.map(k=>lbl(STRS,k).toLowerCase()).join(' или '):'любая';
 const moodsTxt=()=>S.sel.moods.length?S.sel.moods.map(k=>lbl(MOODS,k).toLowerCase()).join(' + '):'любое';
-function subFor(v){if(v==='sess')return lbl(HKS,S.sel.hk)+' · '+(S.sel.strs.length?strsTxt():'любая крепость');
+function subFor(v){if(v==='sess')return hkLbl(S.sel.hk)+' · '+(S.sel.strs.length?strsTxt():'любая крепость');
  if(v==='stash')return S.tobs.filter(t=>t.qty!=='нет').length+' в наличии'+(S.tobs.some(t=>t.qty==='мало')?' · '+S.tobs.filter(t=>t.qty==='мало').length+' заканчиваются':'');
  if(v==='duel'){const n=Object.keys(S.elo||{}).length,d=duelTotal();return d?d+' '+plural(d,'дуэль','дуэли','дуэлей')+' · в рейтинге '+n+' '+plural(n,'банка','банки','банок'):'Две банки — выбери лучшую'}
  if(v==='prof'){const R=RANKS[rankOf(ME.lvl)];return R[2]+' '+R[1]+' · '+ME.lvl+' уровень'}
@@ -825,15 +901,15 @@ function chips(el,list,key){el.innerHTML=list.map(([k,t])=>`<button class="chip"
  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.sel[key]=b.dataset.k;save();chips(el,list,key);renderPills()}}
 function chipsM(el,list,key){const a=S.sel[key];el.innerHTML=list.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${a.includes(k)}">${k==='hard'?'<i class="fl"></i>':''}${t}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,i=S.sel[key].indexOf(k);if(i<0)S.sel[key].push(k);else S.sel[key].splice(i,1);save();chipsM(el,list,key);renderPills()}}
-if(!S.sel.hk)S.sel.hk='totem';
-function renderSettings(){normSel();chips($('#hks'),HKS,'hk');chipsM($('#strs'),STRM,'strs');chipsM($('#moods'),MOODS,'moods');chips($('#cnts'),CNTS,'cnt');renderPills()}
+if(!S.sel.hk)S.sel.hk='auto';
+function renderSettings(){normSel();chips($('#hks'),HKSEL,'hk');chipsM($('#strs'),STRM,'strs');chipsM($('#moods'),MOODS,'moods');chips($('#cnts'),CNTS,'cnt');renderPills()}
 function renderPills(){const w=$('#wish').value.trim(),has=last.length>0||busyGen;
- $('#sumTxt').textContent=[lbl(HKS,S.sel.hk),S.sel.strs.length?strsTxt():'любая крепость',moodsTxt(),lbl(CNTS,S.sel.cnt)].join(' · ')+(w?' · «'+w.slice(0,24)+(w.length>24?'…':'')+'»':'');
+ $('#sumTxt').textContent=[hkLbl(S.sel.hk),S.sel.strs.length?strsTxt():'любая крепость',moodsTxt(),lbl(CNTS,S.sel.cnt)].join(' · ')+(w?' · «'+w.slice(0,24)+(w.length>24?'…':'')+'»':'');
  $('#setup').hidden=has;$('#setsum').hidden=!has;
  if(view==='sess')$('#subt').textContent=subFor('sess')}
 $('#setsum').onclick=()=>{last=[];pick=null;renderRes();updCta();scrollTo({top:0,behavior:'smooth'})};
 $('#wish').oninput=renderPills;
-normSel();chips($('#hks'),HKS,'hk');chipsM($('#strs'),STRM,'strs');chipsM($('#moods'),MOODS,'moods');chips($('#cnts'),CNTS,'cnt');
+normSel();chips($('#hks'),HKSEL,'hk');chipsM($('#strs'),STRM,'strs');chipsM($('#moods'),MOODS,'moods');chips($('#cnts'),CNTS,'cnt');
 {const h=new Date().getHours();$('#hi').textContent=(h<5?'ночь':h<12?'утро':h<17?'день':'вечер')+', '+((S.prof&&S.prof.nick)||'бро')}
 
 /* ---------- stash ---------- */
@@ -886,7 +962,7 @@ let last=[],pick=null,cur=null,step=1,busyGen=false,endArm=0,sessStart=0,sessLog
 function renderRes(){const el=$('#results');renderPills();
  if(!last.length){el.innerHTML=busyGen?'<div class="card empty"><span class="spin"></span>Мешаю…</div>':'<div class="card intro"><p class="big">Что курим сегодня?</p><p class="hint">Отметь, что хочешь, выше и жми кнопку внизу. Подберу 3 варианта из того, что есть на полке.</p>'+dayMixHtml()+'</div>';return}
  el.innerHTML=last.map((m0,i)=>{const m=hydrate(m0),a=avgOf(m),on=i===pick;return `<div class="opt${on?' on':''}"><button class="opt-h" data-pick="${i}" aria-pressed="${on}">${bowl(m.parts)}<span class="opt-t"><b>${esc(m.name)}</b><small>${m.parts.map(p=>p.t?esc(p.t.name):'—').join(' · ')}</small>${strTxt(a)}</span><span class="radio"></span></button>
- ${on?`<div class="opt-b"><ul class="parts">${partsTxt(m)}</ul>${m.why?`<p class="why">${esc(m.why)}</p>`:''}${m.tip?`<p class="why"><b>Забивка:</b> ${esc(m.tip)}</p>`:''}${musHtml(m0)}<button class="ghost" data-save="${i}">♡ В избранное</button></div>`:''}</div>`}).join('')+
+ ${on?`<div class="opt-b"><ul class="parts">${partsTxt(m)}</ul>${m.why?`<p class="why">${esc(m.why)}</p>`:''}${m.tip?`<p class="why"><b>Забивка:</b> ${esc(m.tip)}</p>`:''}<p class="why"><b>Кальян:</b> ${HKFULL[hkOf(m)]}${m.hkWhy?' — '+esc(m.hkWhy):''}</p>${musHtml(m0)}<button class="ghost" data-save="${i}">♡ В избранное</button></div>`:''}</div>`}).join('')+
  `<button class="ghost wide" id="regen">↻ Другие варианты</button>`}
 function renderSaved(){$('#saved').innerHTML=S.mixes.length?S.mixes.map((m0,i)=>{const m=hydrate(m0);return `<div class="card fav"><div class="mix">${bowl(m.parts)}<div><h2>${esc(m.name)}</h2><ul class="parts">${partsTxt(m)}</ul>${strTxt(avgOf(m))}</div></div>
  ${m.tip?`<p class="why"><b>Забивка:</b> ${esc(m.tip)}</p>`:''}${musHtml(m0,i)}<div class="row2"><button class="ghost" data-del="${i}">Удалить</button><button class="hotbtn" data-use="${i}">Курить этот</button></div></div>`}).join(''):'<div class="card empty">Пока пусто. Понравился микс — жми «♡ В избранное».</div>';
@@ -922,17 +998,18 @@ async function gen(){unlockAudio();if(busyGen)return;const av=S.tobs.filter(t=>t
   const T=taste(),lk=t=>{const v=T.f[key(t.brand,t.name)]||0;return v>=1?'любит':v>=.3?'нравится':v<=-1?'не зашёл':v<0?'так себе':''};
   const inv=av.map(t=>({id:t.id,brand:t.brand,flavor:t.name,category:CATS[t.cat][0],strength:t.str,note:t.note||'',stock:t.qty,...(lk(t)?{diary:lk(t)}:{}),...(eloOf(t)?{duel_rank:eloRank(t)}:{})}));
   const prompt=`Ты опытный кальянный миксолог. Собери 3 разных микса ТОЛЬКО из табаков с полки ниже (используй их id). В каждом миксе ровно ${S.sel.cnt} вкуса (или меньше, если на полке меньше), проценты целые и в сумме 100.
-Сетап: кальян ${HKFULL[S.sel.hk]||HKFULL.totem}, чаша Turkish Bowl Pro, калауд, 3 угля Maxflow. Курильщик любит крепкое — в совете по забивке учитывай этот сетап.
+Сетап: ${S.sel.hk==='auto'?'кальяны в наличии — totem = El Bomber Totem, mamay = Mamay Custom TRC, echo = Alpha Hookah Echo; для каждого микса выбери, на каком из них его курить, и коротко объясни почему (hkWhy, до 12 слов)':'кальян '+(HKFULL[S.sel.hk]||HKFULL.totem)}, чаша Turkish Bowl Pro, калауд, 3 угля Maxflow. Курильщик любит крепкое — в совете по забивке учитывай этот сетап.
 Настроение (можно сочетать): ${moodsTxt()}. Крепость: ${strsTxt()}. Пожелание: ${$('#wish').value.trim()||'нет'}.
 Учитывай реальные вкусы брендов и крепость линеек; если знаешь крепость линейки точнее, чем указано в strength, опирайся на свои знания. Табаки с остатком «мало» ставь акцентом, а не базой.
 ${diaryPrompt(T)}${duelPrompt()}Полка (JSON): ${JSON.stringify(inv)}
-Ответь только JSON: {"mixes":[{"name":"короткое название на русском","parts":[{"id":"...","pct":50}],"why":"1–2 предложения, почему сочетается","tip":"как забить чашу (внакладку/секторами, что снизу)"}]}`;
+Ответь только JSON: {"mixes":[{"name":"короткое название на русском","parts":[{"id":"...","pct":50}],"why":"1–2 предложения, почему сочетается","tip":"как забить чашу (внакладку/секторами, что снизу)"${S.sel.hk==='auto'?',"hk":"totem|mamay|echo","hkWhy":"..."':''}}]}`;
   let v=null;try{v=await sample.json(prompt,{modelTier:'default'})}catch(e){if(e&&e.code==='not_granted'){sample=null;throw e}const r=await sample(prompt);v=JSON.parse((r.text.match(/\{[\s\S]*\}/)||['{}'])[0])}
   const ids=new Set(av.map(t=>t.id));
-  res=(v&&v.mixes||[]).map(m=>({name:String(m.name||'Микс').slice(0,60),why:String(m.why||'').slice(0,300),tip:String(m.tip||'').slice(0,300),parts:(m.parts||[]).filter(p=>ids.has(p.id)).map(p=>({id:p.id,pct:Math.max(1,Math.round(+p.pct||0))}))})).filter(m=>m.parts.length);
+  res=(v&&v.mixes||[]).map(m=>({name:String(m.name||'Микс').slice(0,60),hk:HKFULL[m.hk]?m.hk:'',hkWhy:HKFULL[m.hk]?String(m.hkWhy||'').slice(0,90):'',why:String(m.why||'').slice(0,300),tip:String(m.tip||'').slice(0,300),parts:(m.parts||[]).filter(p=>ids.has(p.id)).map(p=>({id:p.id,pct:Math.max(1,Math.round(+p.pct||0))}))})).filter(m=>m.parts.length);
   res.forEach(m=>{const s=m.parts.reduce((a,p)=>a+p.pct,0);if(s!==100){m.parts.forEach(p=>p.pct=Math.round(p.pct*100/s));m.parts[0].pct+=100-m.parts.reduce((a,p)=>a+p.pct,0)}});
   if(!res.length)res=null}catch(e){res=null;if(e&&e.code==='rate_limited')toast('Claude устал, собрал сам')}}
  if(!res)res=localMix();
+ res.forEach((m,i)=>{if(S.sel.hk!=='auto'){m.hk=S.sel.hk;m.hkWhy=''}else if(!HKFULL[m.hk])m.hk=hkFree(i)});
  busyGen=false;last=res;pick=res.length?0:null;renderRes();updCta();$('#results').scrollIntoView({behavior:'smooth',block:'start'})}
 
 /* ---------- timers ---------- */
@@ -943,7 +1020,102 @@ const TM=[{k:'coal',n:2,name:'Угли',sub:'3 Maxflow на плитке',hint:'
 const STEPS=['Микс','Угли','Чаша','Курим'];
 const run={};
 function fmt(s){s=Math.max(0,Math.ceil(s));const m=Math.floor(s/60);return (m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')}
-$('#timers').innerHTML=TM.map(t=>`<div class="card tm" id="t-${t.k}"><p class="lbl">Шаг ${t.n} · ${t.name}</p><div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(217,163,91,.14)" stroke-width="12"/><circle class="arc" cx="100" cy="100" r="88" fill="none" stroke="url(#g-${t.k})" stroke-width="12" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0"/><defs><linearGradient id="g-${t.k}"><stop offset="0" stop-color="#ffb35a"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs></svg><div class="t"><span class="cb" aria-hidden="true"><i></i><i></i><i></i></span><b class="tv">0:00</b><small>${t.sub}</small></div></div>
+/* ---------- живые сцены таймеров: угли, чаша, кальян, финал ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const rnd=(a,b)=>a+Math.random()*(b-a);
+/* куб угля в изометрии: передняя грань, верх, бок */
+function cube(x,y,w,h,d){const f=`M${x} ${y-h}h${w}v${h}h${-w}z`,t=`M${x} ${y-h}l${d} ${-d*.8}h${w}l${-d} ${d*.8}z`,s=`M${x+w} ${y-h}l${d} ${-d*.8}v${h}l${-d} ${d*.8}z`;return {f,t,s}}
+function coalSvg(id){
+ const cs=[[36,140,.0],[132,140,.34],[84,148,.18]];
+ const one=([x,y,dl],i)=>{const c=cube(x,y,32,28,10);
+  return `<g class="coal" style="--d:${dl}">
+  <path d="${c.s}" fill="#141114"/><path d="${c.f}" fill="#1e1a1d"/><path d="${c.t}" fill="#2a2529"/>
+  <g class="hot"><path d="${c.s}" fill="#b5300f"/><path d="${c.f}" fill="url(#${id}h)"/><path d="${c.t}" fill="#ffcf7a"/></g>
+  <g class="ash"><path d="${c.t}" fill="url(#${id}a)"/><path d="M${x+3} ${y-27}h26M${x+2} ${y-14}l9 2 8-3 11 2M${x+33} ${y-30}v12" stroke="#d9d2cc" stroke-width="1.4" stroke-linecap="round" opacity=".6" fill="none"/></g>
+  <path class="crk a" style="animation-delay:${-i*.7}s" d="M${x+6} ${y-20}l6 4 5-6 7 5M${x+9} ${y-8}l7-3 9 4" stroke="#ffe3a0" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`};
+ const sp=Array.from({length:9},(_,i)=>`<circle class="spark a" cx="${rnd(48,152).toFixed(0)}" cy="${rnd(104,118).toFixed(0)}" r="${rnd(.9,1.7).toFixed(1)}" style="animation-duration:${rnd(1.5,2.6).toFixed(2)}s;animation-delay:${(-rnd(0,2.6)).toFixed(2)}s;--x:${rnd(-14,14).toFixed(0)}px"/>`).join('');
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>
+ <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd58a"/><stop offset=".45" stop-color="#ff7a2a"/><stop offset="1" stop-color="#c2361f"/></linearGradient>
+ <radialGradient id="${id}a"><stop offset="0" stop-color="#f4efe9" stop-opacity=".9"/><stop offset="1" stop-color="#bdb3ab" stop-opacity=".5"/></radialGradient>
+ <radialGradient id="${id}g"><stop offset="0" stop-color="#ff7a2a" stop-opacity=".75"/><stop offset=".6" stop-color="#ff3d1f" stop-opacity=".18"/><stop offset="1" stop-color="#ff3d1f" stop-opacity="0"/></radialGradient></defs>
+ <ellipse class="halo a" cx="100" cy="132" rx="96" ry="58" fill="url(#${id}g)"/>
+ <path d="M18 152h164l-10 26H28z" fill="#17151a"/><path d="M18 152h164" stroke="rgba(255,255,255,.12)"/>
+ <ellipse cx="100" cy="146" rx="80" ry="14" fill="#211e24"/>
+ <g fill="none" stroke-width="3"><g stroke="#3a3036"><ellipse cx="100" cy="146" rx="64" ry="10"/><ellipse cx="100" cy="146" rx="44" ry="6.5"/><ellipse cx="100" cy="146" rx="24" ry="3.5"/></g>
+ <g class="coil" stroke="#ff4a1a"><ellipse cx="100" cy="146" rx="64" ry="10"/><ellipse cx="100" cy="146" rx="44" ry="6.5"/><ellipse cx="100" cy="146" rx="24" ry="3.5"/></g></g>
+ ${cs.map(one).join('')}<g class="sparks" fill="#ffd27a">${sp}</g></svg>`}
+/* чаша в разрезе: Turkish Bowl, калауд, 3 угля, слои табака цветами микса */
+function bowlSvg(id,parts){
+ const cols=(parts&&parts.length?parts:[{pct:100,color:'#8a5a3a'}]);let y=148,lay='';
+ for(const p of cols){const h=34*p.pct/100;y-=h;lay+=`<rect x="40" y="${y.toFixed(1)}" width="120" height="${(h+.4).toFixed(1)}" style="fill:${p.color}" opacity=".5"/>`}
+ const wis=[78,100,122].map((x,i)=>`<path class="wisp a" style="animation-delay:${-i*1.3}s" d="M${x} 64c-7-8 7-14 0-22s7-14 0-22" stroke="url(#${id}s)" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('');
+ const hw=[70,92,114].map((x,i)=>`<path class="heat a" style="animation-delay:${-i*.4}s" d="M${x+8} 116q4 5 0 10t0 10q-4 5 0 10" stroke="#ff8a3d" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join('');
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>
+ <clipPath id="${id}c"><path d="M52 114h96l-22 36H74z"/></clipPath>
+ <linearGradient id="${id}k" x1="0" x2="1"><stop offset="0" stop-color="#5d3324"/><stop offset=".5" stop-color="#9a5a3c"/><stop offset="1" stop-color="#4a271b"/></linearGradient>
+ <linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" stop-color="#3b3d45"/><stop offset=".45" stop-color="#c9ccd4"/><stop offset="1" stop-color="#4a4c55"/></linearGradient>
+ <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".75"/><stop offset=".55" stop-color="#ff6a2b" stop-opacity=".2"/><stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/></linearGradient>
+ <linearGradient id="${id}s" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+ <rect x="90" y="166" width="20" height="40" fill="url(#${id}m)"/>
+ <path d="M40 110h120l-28 44h-8v14H76v-14h-8z" fill="url(#${id}k)"/>
+ <g clip-path="url(#${id}c)"><rect x="40" y="110" width="120" height="44" fill="#3a2216"/>${lay}
+  <rect class="burn" x="40" y="114" width="120" height="36" fill="#120804"/>
+  <rect class="front" x="40" y="114" width="120" height="36" fill="url(#${id}f)"/></g>
+ <g fill="#120a08">${[80,90,100,110,120].map(x=>`<circle cx="${x}" cy="152" r="2"/>`).join('')}</g>
+ <path d="M52 114h96" stroke="rgba(255,255,255,.18)"/>
+ <path d="M46 84h108v28H46z" fill="#26282e"/><path d="M50 86h100v24H50z" fill="#121317"/>
+ <path d="M46 84h6v28h-6zM148 84h6v28h-6z" fill="url(#${id}m)"/><path d="M46 110h108" stroke="#8a8d96" stroke-width="3"/>
+ <g class="kc">${[60,88,116].map(x=>`<g><rect x="${x}" y="92" width="22" height="16" rx="2" fill="#221d1f"/><rect class="kh" x="${x}" y="92" width="22" height="16" rx="2" fill="#ff7a2a"/><rect class="kh" x="${x+2}" y="92" width="18" height="4" rx="1" fill="#ffd58a"/></g>`).join('')}</g>
+ <path d="M40 84q60-26 120 0z" fill="url(#${id}m)"/><rect x="94" y="64" width="12" height="9" rx="3" fill="#c9ccd4"/>
+ <g fill="#0c0c10">${[62,76,124,138].map(x=>`<rect x="${x}" y="78" width="6" height="3" rx="1.5"/>`).join('')}</g>
+ <g class="heats">${hw}</g><g class="wisps">${wis}</g></svg>`}
+/* три силуэта: стилизация, без логотипов */
+const HKART={
+ totem:{name:'El Bomber Totem',shaft:m=>`<rect x="92" y="58" width="16" height="12" rx="2" fill="url(#${m})"/><rect x="88" y="70" width="24" height="14" rx="3" fill="url(#${m})"/><rect x="93" y="84" width="14" height="10" fill="url(#${m})"/><rect x="89" y="94" width="22" height="16" rx="3" fill="url(#${m})"/><rect x="94" y="110" width="12" height="10" fill="url(#${m})"/><path d="M88 77h24M89 102h22" stroke="rgba(0,0,0,.45)" stroke-width="2"/>`,
+  flask:'M86 120h28v6c22 10 34 26 34 40c0 12-8 18-48 18s-48-6-48-18c0-14 12-30 34-40z',port:[111,100],tray:[100,54,30,5]},
+ mamay:{name:'Mamay Custom TRC',shaft:m=>`<rect x="95" y="56" width="10" height="64" rx="2" fill="url(#${m})"/><path d="M92 74l16 4-16 4 16 4-16 4 16 4-16 4" stroke="#e8eaef" stroke-width="2.2" fill="none" stroke-linejoin="round"/><rect x="91" y="64" width="18" height="5" rx="2" fill="url(#${m})"/><rect x="91" y="106" width="18" height="5" rx="2" fill="url(#${m})"/>`,
+  flask:'M90 118h20v10c18 5 30 20 30 34a40 40 0 0 1-80 0c0-14 12-29 30-34z',port:[106,110],tray:[100,54,26,4]},
+ echo:{name:'Alpha Hookah Echo',shaft:m=>`<rect x="94" y="56" width="12" height="66" fill="url(#${m})"/><rect x="92" y="88" width="16" height="3" fill="#0c0c10" opacity=".6"/><rect x="92" y="114" width="16" height="8" fill="url(#${m})"/>`,
+  flask:'M84 122h32l2 8h18l6 50H58l6-50h18z',port:[107,102],tray:[100,54,36,3.5]}};
+function hookahSvg(id,hk,parts){const H=HKART[hk]||HKART.totem,m=id+'m',[px,py]=H.port,[tx,ty,trx,tr]=H.tray;
+ const cols=(parts&&parts.length?parts.map(p=>p.color):['#e9e6ff']);
+ const grads=cols.map((c,i)=>`<radialGradient id="${id}p${i}"><stop offset="0" style="stop-color:${c}" stop-opacity=".85"/><stop offset=".55" style="stop-color:${c}" stop-opacity=".35"/><stop offset="1" style="stop-color:${c}" stop-opacity="0"/></radialGradient>`).join('');
+ const mx=164,my=112;
+ const puffs=Array.from({length:7},(_,i)=>`<circle class="puff a" cx="${mx}" cy="${my}" r="${(12+i%3*4)}" fill="url(#${id}p${i%cols.length})" style="animation-delay:${(-i*6/7).toFixed(2)}s;--x:${(-30-i%3*14)}px;--y:${(-70-i%2*18)}px"/>`).join('');
+ const bub=Array.from({length:6},(_,i)=>`<circle class="bub a" cx="${(92+i%3*8)}" cy="176" r="${(1.4+i%2)}" style="animation-delay:${(-i*.21).toFixed(2)}s"/>`).join('');
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>
+ <linearGradient id="${m}" x1="0" x2="1"><stop offset="0" stop-color="#40434b"/><stop offset=".4" stop-color="#d6d9e0"/><stop offset=".7" stop-color="#8b8f99"/><stop offset="1" stop-color="#34363d"/></linearGradient>
+ <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${cols[0]}" stop-opacity=".22"/><stop offset="1" style="stop-color:${cols[0]}" stop-opacity=".08"/></linearGradient>
+ <clipPath id="${id}fc"><path d="${H.flask}"/></clipPath>${grads}</defs><g transform="translate(100 102) scale(.8) translate(-100 -100)">
+ <g clip-path="url(#${id}fc)"><path d="${H.flask}" fill="rgba(255,255,255,.04)"/><rect x="40" y="150" width="120" height="50" fill="url(#${id}w)"/><rect class="haze a" x="40" y="118" width="120" height="34" style="fill:${cols[0]}"/><rect x="97" y="120" width="6" height="52" fill="url(#${m})" opacity=".7"/><g class="bubs" fill="rgba(255,255,255,.7)">${bub}</g></g>
+ <path d="${H.flask}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="M70 150q-4 14 2 24" stroke="rgba(255,255,255,.22)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ ${H.shaft(m)}
+ <path d="M${px} ${py}c18 0 24 8 30 22s14 20 ${mx-12-px-30} ${my+4-py-22}" stroke="#2a2830" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M${px} ${py}c18 0 24 8 30 22s14 20 ${mx-12-px-30} ${my+4-py-22}" stroke="rgba(255,255,255,.08)" stroke-width="1.5" fill="none"/>
+ <path d="M${mx-12} ${my+4}l12-4" stroke="url(#${m})" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="${tx}" cy="${ty}" rx="${trx}" ry="${tr}" fill="url(#${m})"/><ellipse cx="${tx}" cy="${ty-1}" rx="${trx-3}" ry="${tr-1.5}" fill="#1a1b20"/>
+ <path d="M88 38h24l-6 12h-12z" fill="#7a3f2a"/>
+ <path d="M86 26h28v12H86z" fill="#26282e"/><path d="M84 26q16-10 32 0z" fill="url(#${m})"/>
+ <g class="kc">${[88,96.5,105].map(x=>`<rect x="${x}" y="29" width="7" height="7" rx="1" fill="#221d1f"/><rect class="kh" x="${x}" y="29" width="7" height="7" rx="1" fill="#ff7a2a"/>`).join('')}</g>
+ <g class="puffs">${puffs}</g>
+ <g class="wisps"><path class="wisp a" d="M100 18c-5-6 5-10 0-16" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none" stroke-linecap="round"/></g></g></svg>`}
+const scKey={};
+function setScene(k,key,html){if(scKey[k]===key)return;scKey[k]=key;const el=$('#sc-'+k);if(el)el.innerHTML=html}
+function renderScenes(){const m=cur?hydrate(cur):null,parts=m?m.parts.map(p=>({pct:p.pct,color:p.color})):null,ck=JSON.stringify(parts);
+ setScene('coal','c',coalSvg('scc'));
+ setScene('bowl','b'+ck,bowlSvg('scb',parts));
+ const hk=hkOf(cur);setScene('sess','s'+hk+ck,hookahSvg('scs',hk,parts));
+ const cap=$('#t-sess .hkcap');if(cap)cap.textContent=HKFULL[hk]+(cur&&cur.hkWhy?' — '+cur.hkWhy:'')}
+/* смена углей: сколько прошло с последней замены */
+function flipState(){const r=run.sess;if(!r||!S.tm.flip)return {c:0,due:false};const per=S.tm.flip*60,fc=r.fc!=null?+r.fc:(r.flipped||0)*per,since=total('sess')-leftOf('sess')-fc;return {c:Math.max(0,Math.min(1,since/per)),due:since>=per&&!r.done}}
+function coalsChanged(){const r=run.sess;if(!r)return;r.fc=total('sess')-leftOf('sess');r.warned=0;const el=$('#t-sess');el.classList.remove('due');if(!RM.matches){el.classList.remove('fresh');void el.offsetWidth;el.classList.add('fresh');setTimeout(()=>el.classList.remove('fresh'),1400)}paint('sess');saveRun();toast('Свежие угли на месте')}
+/* финал: дым собирается в кольцо, из него выплывает оценка */
+function smokeRing(then){if(RM.matches)return then();const m=cur?hydrate(cur):null,c=m&&m.parts[0]?m.parts[0].color:'#e9e6ff';
+ const f=$('#finale');f.innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true"><g class="ringg"><circle cx="100" cy="100" r="52" fill="none" stroke="${c}" stroke-width="30" opacity=".12"/><circle cx="100" cy="100" r="52" fill="none" stroke="#fff" stroke-width="16" opacity=".14"/><circle cx="100" cy="100" r="52" fill="none" style="stroke:${c}" stroke-width="7" opacity=".45"/><circle cx="100" cy="100" r="52" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/></g></svg>`;
+ f.hidden=false;f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+ setTimeout(()=>{then();$('#rateSheet').classList.add('fromring');setTimeout(()=>$('#rateSheet').classList.remove('fromring'),900)},950);
+ setTimeout(()=>{f.hidden=true;f.classList.remove('go')},2300)}
+$('#timers').innerHTML=TM.map(t=>`<div class="card tm" id="t-${t.k}"><p class="lbl">Шаг ${t.n} · ${t.name}</p><div class="ring"><div class="scene" id="sc-${t.k}"></div><svg class="rg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(217,163,91,.14)" stroke-width="12"/><circle class="arc" cx="100" cy="100" r="88" fill="none" stroke="url(#g-${t.k})" stroke-width="12" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0"/><defs><linearGradient id="g-${t.k}"><stop offset="0" stop-color="#ffb35a"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs></svg></div><div class="tvw"><b class="tv">0:00</b><small>${t.sub}</small></div>${t.k==='sess'?'<p class="hkcap"></p><div class="flipbox"><p>Угли подсели, пора менять</p><button data-flip>Поменял</button></div>':''}
  <p class="hint">${t.hint}</p>
  <div class="row3"><button data-st="${t.k}">Старт</button><button data-add="${t.k}">+1 мин</button><button data-rs="${t.k}">Сброс</button></div>
  <div class="setrow"><label>Минут <input type="number" min="1" max="240" inputmode="numeric" data-min="${t.k}" value="${S.tm[t.k]}"></label>${t.k==='sess'?`<label>Смена углей, мин <input type="number" min="0" max="60" inputmode="numeric" data-min="flip" value="${S.tm.flip}"></label>`:''}</div></div>`).join('');
@@ -952,11 +1124,11 @@ function leftOf(k){const r=run[k];return r?(r.end?(r.end-Date.now())/1000:r.left
 function started(k){const r=run[k];return !!r&&(!!r.end||r.left<total(k)||r.done)}
 function paint(k){const el=$('#t-'+k),r=run[k];if(!el)return;const left=leftOf(k);
  el.querySelector('.tv').textContent=fmt(left);el.querySelector('.arc').setAttribute('stroke-dashoffset',553*(1-Math.min(1,Math.max(0,left)/total(k))));
- el.classList.toggle('run',!!(r&&r.end));el.querySelector('[data-st]').textContent=r&&r.end?'Пауза':(r&&r.left<total(k)&&r.left>0?'Дальше':'Старт')}
+ el.classList.toggle('run',!!(r&&r.end));el.style.setProperty('--p',(1-Math.min(1,Math.max(0,left)/total(k))).toFixed(3));if(k==='sess'){const f=flipState();el.style.setProperty('--c',f.c.toFixed(3));el.classList.toggle('due',f.due)}el.querySelector('[data-st]').textContent=r&&r.end?'Пауза':(r&&r.left<total(k)&&r.left>0?'Дальше':'Старт')}
 function start(k){unlockAudio();const r=run[k]||(run[k]={left:total(k),flipped:0});if(r.end){r.left=(r.end-Date.now())/1000;r.end=0}else{if(r.left<=0)r.left=total(k);r.done=false;r.end=Date.now()+r.left*1000;$('#t-'+k).classList.remove('done');if(k==='sess'&&!sessStart){sessStart=Date.now();sessLogged=false}}paint(k);updCta();wake()}
 function reset(k){delete run[k];$('#t-'+k).classList.remove('done');paint(k);updCta()}
 function addMin(k){const r=run[k]||(run[k]={left:total(k),flipped:0});if(r.end)r.end+=60000;else r.left=Math.max(0,r.left)+60;r.done=false;$('#t-'+k).classList.remove('done');paint(k);updCta()}
-$('#timers').addEventListener('click',e=>{const s=e.target.closest('[data-st]'),r=e.target.closest('[data-rs]'),a=e.target.closest('[data-add]');if(s)start(s.dataset.st);if(r)reset(r.dataset.rs);if(a)addMin(a.dataset.add)});
+$('#timers').addEventListener('click',e=>{const s=e.target.closest('[data-st]'),r=e.target.closest('[data-rs]'),a=e.target.closest('[data-add]');if(e.target.closest('[data-flip]'))coalsChanged();if(s)start(s.dataset.st);if(r)reset(r.dataset.rs);if(a)addMin(a.dataset.add)});
 $('#timers').addEventListener('change',e=>{const i=e.target.closest('[data-min]');if(!i)return;const v=Math.max(+i.min,Math.min(+i.max,Math.round(+i.value)||0));i.value=v;S.tm[i.dataset.min]=v;save();if(i.dataset.min!=='flip')reset(i.dataset.min);renderStage()});
 const MSG={coal:'Угли готовы, жми «на чашу»',bowl:'Чаша прогрета — раскуривай',sess:'Сессия окончена'};
 /* ---------- сессия по шагам ---------- */
@@ -966,10 +1138,11 @@ function renderStage(){
  $('#s1').hidden=step!==1;$('#s2').hidden=step===1;
  TM.forEach(t=>{$('#t-'+t.k).hidden=t.n!==step});
  if(step>1){
+  if(cur&&S.sel.hk==='auto'&&!HKFULL[cur.hk])cur.hk=hkFree(0);
   if(cur){const m=hydrate(cur);$('#curMix').innerHTML=`<div class="done"><span class="ck">✓</span><div class="grow"><b>${esc(m.name)}</b><small>${m.parts.map(p=>(p.t?esc(p.t.name):'—')+' '+p.pct).join(' · ')}</small></div>${m.tip||m.why?'<button class="linkbtn" data-tip>Забивка</button>':''}</div><div class="tipbox" hidden><ul class="parts">${partsTxt(m)}</ul>${m.tip?`<p class="why"><b>Забивка:</b> ${esc(m.tip)}</p>`:''}${m.why?`<p class="why">${esc(m.why)}</p>`:''}</div>${musHtml(cur,null,true)}`}
   else $('#curMix').innerHTML='<div class="done"><span class="ck off">?</span><div class="grow"><b>Без микса</b><small>Только таймеры</small></div><button class="linkbtn" data-step="1">Выбрать</button></div>';
   const nx={2:`Дальше: чаша · ${S.tm.bowl} мин под калаудом`,3:`Дальше: курим · ${S.tm.sess} мин${S.tm.flip?', смена углей каждые '+S.tm.flip:''}`,4:cur?'В конце — оценка в дневник: «Нииииихуёво», «Пойдёт» или «Еле докурил»':''}[step];
-  $('#nextUp').textContent=nx;$('#nextUp').hidden=!nx;renderGram()}
+  $('#nextUp').textContent=nx;$('#nextUp').hidden=!nx;renderGram();renderScenes()}
  updCta()}
 $('#steps').onclick=e=>{const b=e.target.closest('[data-step]');if(b)goStep(+b.dataset.step)};
 $('#s2').addEventListener('click',e=>{if(e.target.closest('[data-tip]')){const b=$('#curMix .tipbox');b.hidden=!b.hidden}if(e.target.closest('[data-step]'))goStep(1)});
@@ -991,7 +1164,7 @@ $('#cta').onclick=()=>{unlockAudio();
  endSession()};
 function endSession(msg){if(sessStart&&!sessLogged)logSession(null);sessStart=0;sessLogged=false;TM.forEach(t=>reset(t.k));cur=null;last=[];pick=null;renderRes();goStep(1);toast(msg||'Сессия закрыта. Хорошо покурили, бро')}
 setInterval(()=>{for(const t of TM){const k=t.k,r=run[k];if(!r||!r.end){continue}const left=(r.end-Date.now())/1000;
- if(k==='sess'&&S.tm.flip>0){const el=total(k)-left,n=Math.floor(el/(S.tm.flip*60));if(n>r.flipped&&left>5){r.flipped=n;beep(2,660);toast('Пора сменить / перевернуть угли')}}
+ if(k==='sess'&&S.tm.flip>0){const f=flipState();if(f.due&&!r.warned&&left>5){r.warned=1;beep(2,660);toast('Пора сменить / перевернуть угли')}}
  if(left<=0){r.end=0;r.left=0;r.done=true;$('#t-'+k).classList.add('done');beep(4);toast(MSG[k]);if(k==='sess'&&cur&&step===4)openRate()}
  paint(k)}updCta();if(!$('#glance').hidden)renderGlance()},250);
 loadRun();TM.forEach(t=>paint(t.k));renderRes();renderStage();
@@ -1091,9 +1264,9 @@ function openRate(id){rateEdit=id||null;const e=id?(S.diary||[]).find(x=>x.id===
  $('#rateMix').textContent=m?'«'+m.name+'»'+(e?' · '+fmtDate(e.at):''):'';
  $('#rateSkip').hidden=!!e;$('#rateBack').textContent=e?'Отмена':'Ещё курим';$('#rateHint').hidden=!!e;
  document.querySelectorAll('#rateSheet .rate').forEach(b=>b.setAttribute('aria-pressed',!!e&&b.dataset.rate===e.r));
- openSheet('rateSheet')}
+ if(!id&&!$('#rateSheet').classList.contains('open'))return smokeRing(()=>openSheet('rateSheet'));openSheet('rateSheet')}
 function logSession(r){const m=cur?hydrate(cur):null;sessLogged=true;
- const e={id:uid(),at:Date.now(),r:r||null,hk:S.sel.hk,name:m?String(m.name||'Микс').slice(0,60):'Без микса',tip:m?String(m.tip||'').slice(0,300):'',why:m?String(m.why||'').slice(0,300):'',str:m?avgOf(m)||null:null,
+ const e={id:uid(),at:Date.now(),r:r||null,hk:hkOf(cur),name:m?String(m.name||'Микс').slice(0,60):'Без микса',tip:m?String(m.tip||'').slice(0,300):'',why:m?String(m.why||'').slice(0,300):'',str:m?avgOf(m)||null:null,
   g:S.grams||20,min:sessStart?Math.max(1,Math.round((Date.now()-sessStart)/60000)):null,...(m&&m.music?{music:m.music}:{}),
   parts:m?m.parts.map(p=>({id:p.id,pct:p.pct,brand:p.t?p.t.brand:'',name:p.t?p.t.name:'',cat:p.t?p.t.cat:'other'})):[]};
  S.diary=[e,...(S.diary||[])].slice(0,1000);save();renderDiary();pushTaste();checkAch()}
@@ -1643,7 +1816,7 @@ function renderBk(){const m=bkMeta(),now=Date.now();$('#bkAuto').checked=!!m.aut
   (old?`<span class="warn">${last?'Последней копии больше недели':'Бэкапа ещё нет'} — сделай сейчас, бро</span>`:'')+(m.err?`<span class="warn">${esc(m.err)}</span>`:'');
  $('#bkUndo').hidden=!m.prevAt}
 async function bkCol(){if(bkUserCol)return bkUserCol;try{const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return null;const id=await user.id();if(!id)return null;bkUserCol=db.collection('data/users/'+id);return bkUserCol}catch(e){return null}}
-function rerenderAll(){if(!S.sel)S.sel=JSON.parse(JSON.stringify(DEF.sel));if(!S.sel.hk)S.sel.hk='totem';renderSettings();renderList();renderSaved();renderDiary();
+function rerenderAll(){if(!S.sel)S.sel=JSON.parse(JSON.stringify(DEF.sel));if(!S.sel.hk)S.sel.hk='auto';renderSettings();renderList();renderSaved();renderDiary();
  document.querySelectorAll('[data-min]').forEach(i=>i.value=S.tm[i.dataset.min]);TM.forEach(t=>paint(t.k));renderStage();renderRes();checkAch(true);show(view);renderBk()}
 /* скачать файл */
 $('#bkFile').onclick=async()=>{const pk=bkPack(),txt=JSON.stringify(pk,null,1),name='dymny-bar-backup-'+pk.at.slice(0,10)+'.json';
@@ -1712,7 +1885,7 @@ renderDiary();
  dbRef=db.collection('data/users/'+id).doc('bar');const snap=await dbRef.get();
  const v=snap&&(typeof snap.data==='function'?snap.data():(snap.data!==undefined?snap.data:snap));
  if(v&&Array.isArray(v.tobs)){S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(v)));try{localStorage.setItem('hookah-bar',JSON.stringify(S))}catch(e){}
-  if(!S.sel.hk)S.sel.hk='totem';renderSettings();renderList();renderSaved();renderDiary();
+  if(!S.sel.hk)S.sel.hk='auto';renderSettings();renderList();renderSaved();renderDiary();
   document.querySelectorAll('[data-min]').forEach(i=>i.value=S.tm[i.dataset.min]);TM.forEach(t=>paint(t.k));renderStage();renderRes();checkAch(true);show(view);renderBk();if(S.glance)openGlance()}else save();bootProf();await runImport();loadFlav();pushTaste();setTimeout(bkAuto,4000)}catch(e){}finally{bootProf()}})();
 }
 </script>
